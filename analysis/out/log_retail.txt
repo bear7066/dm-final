@@ -1,0 +1,131 @@
+/Users/harry/work/report-material/data-mining/dm-final/analysis/run_experiments.py:333: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  sel = hid["pattern"].str.contains(rx, case=False, regex=True)
+retail: 36,597 baskets, 4,619 items, 739 days
+  W=7: {'candidates': 299341, 'pruned_subset': 11398, 'pruned_interval': 2536, 'counted': 289312, 'dense': 5516, 'seconds': 9.25}
+  W=30: {'candidates': 228161, 'pruned_subset': 2915, 'pruned_interval': 486, 'counted': 228603, 'dense': 3227, 'seconds': 7.33}
+  W=90: {'candidates': 19598, 'pruned_subset': 430, 'pruned_interval': 56, 'counted': 21587, 'dense': 1446, 'seconds': 1.11}
+── q1
+ W  dense  in_m0  hidden  hidden_ratio  shuffled_dense  shuffled_hidden  beyond_chance
+ 7   3903     31    3872      0.992057      551.666667       520.666667       0.865530
+30   1932     31    1901      0.983954      229.666667       198.666667       0.895494
+90    594     31     563      0.947811       65.000000        34.000000       0.939609
+── methods
+method  itemsets  hidden_found              time  hidden_share
+    M0        31             0              none      0.000000
+    M1      1321          1210             month      0.636507
+    M2      1932          1901          interval      1.000000
+    M3      1082           618              none      0.325092
+    M4       184           153 month, every year      0.080484
+── q2
+            event     base  tied  tied_share  shuffled_tied  shuffled_share  enrichment
+        Christmas 0.096076   168    0.088375      40.000000        0.201342    0.438927
+           Easter 0.083897   155    0.081536      14.666667        0.073826    1.104443
+     Father's Day 0.083897   340    0.178853      16.333333        0.082215    2.175439
+        Halloween 0.083897   180    0.094687       5.000000        0.025168    3.762230
+Mother's Day (UK) 0.083897    80    0.042083       6.666667        0.033557    1.254077
+  Valentine's Day 0.083897   301    0.158338      38.666667        0.194631    0.813528
+         no event      NaN   677    0.356128      77.333333        0.389262    0.914881
+── return
+            event     years  tied  both_years    share
+        Christmas 2010/2011   168           6 0.035714
+           Easter 2010/2011   155           9 0.058065
+     Father's Day 2010/2011   340          23 0.067647
+        Halloween 2010/2011   180          33 0.183333
+Mother's Day (UK) 2010/2011    80           5 0.062500
+  Valentine's Day 2010/2011   301          33 0.109635
+── q3
+ W  hidden  intervals_per_pattern   mean_len  median_len  at_most_one_event  tied_share  cross_month  missed_by_m1  seconds  counted  pruned_interval  pruned_subset
+ 7    3872               2.046229  12.574782        10.0           0.956456    0.652376     0.296731      0.713585     9.25   289312             2536          11398
+30    1901               1.410836  63.522371        51.0           0.599925    0.643872     0.993661      0.363493     7.33   228603              486           2915
+90     563               1.186501 158.489521       142.0           0.244012    0.637655     1.000000      0.003552     1.11    21587               56            430
+── rules
+                rule  dense  threshold  busiest_share
+       count (paper)   3475        NaN       0.467496
+local support (ours)   1932        NaN       0.130586
+── cases
+                                                                                                 pattern             codes  size  global_support  peak_support      rise  intervals      first                  longest  dense_days           event  baskets_dense  life_support  customers_dense  top_customer_share
+                                                              Grand Chocolatecandle + Fairy Cake Candles       72741+72756     2        0.000956      0.024808 25.939460          1 2009-12-01 2009-12-01 .. 2010-01-09          40       Christmas             35      0.004113               32            0.085714
+                                         Mushroom Blue Hot Water Bottle + Red Woolly Hottie White Heart.      21482+84029E     2        0.000956      0.024164 25.266118          1 2009-12-16 2009-12-16 .. 2010-01-17          33       Christmas             14      0.002387               14            0.071429
+                                                 Fairy Cake Candles + Cream Hanging Heart T-Light Holder      72756+85123A     2        0.000984      0.023555 23.945218          1 2009-12-01 2009-12-01 .. 2010-01-09          40       Christmas             34      0.004230               33            0.058824
+                                                     Strawberry Ceramic Trinket Pot + Fairy Cake Candles       21232+72756     2        0.001038      0.023952 23.067759          1 2009-12-01 2009-12-01 .. 2010-01-04          35       Christmas             34      0.004465               30            0.088235
+                                    Cream Hanging Heart T-Light Holder + Lavender Scented Set/9 T-Lights     85123A+85231L     2        0.000929      0.020900 22.496737          1 2009-12-23 2009-12-23 .. 2010-01-23          32 Valentine's Day             13      0.005302               13            0.076923
+                                      Baking Mould Heart White Chocolate + Set Of 3 Heart Cookie Cutters       22931+84378     2        0.001011      0.021363 21.130489          1 2011-01-01 2011-01-01 .. 2011-02-02          33 Valentine's Day             22      0.002079               22            0.045455
+                                                Chocolate Hot Water Bottle + Union Jack Hot Water Bottle       22112+22125     2        0.001257      0.025862 20.575525          1 2009-12-01 2009-12-01 .. 2010-01-09          40       Christmas             34      0.001305               30            0.088235
+Set Of 12 Fairy Cake Baking Cases + Set Of 6 Tea Time Baking Cases + Set 40 Heart Shape Petit Four Cases 23293+23296+23297     3        0.001339      0.027222 20.331334          1 2011-07-02 2011-07-02 .. 2011-08-19          49        no event             38      0.006324               34            0.052632
+── monthly
+  month  real  shuffled
+2009-12   314      80.0
+2010-01   421      88.3
+2010-02   323      42.0
+2010-03   233      49.0
+2010-04   256      50.7
+2010-05   273      42.0
+2010-06   256      47.7
+2010-07   297      61.7
+2010-08   310      71.3
+2010-09   299      58.0
+2010-10   211      34.7
+2010-11   189      33.0
+2010-12   303      86.7
+2011-01   267      97.3
+2011-02   214      58.0
+2011-03   212      46.0
+2011-04   335      37.7
+2011-05   396      41.7
+2011-06   521      60.7
+2011-07   602      65.7
+2011-08   695      60.7
+2011-09   675      41.3
+2011-10   244      32.7
+2011-11   152      23.3
+2011-12   103       9.7
+── named_months
+             group  patterns    m1    m2    m3    m4    m5    m6    m7    m8    m9   m10   m11   m12
+   Christmas items        73 0.003 0.000 0.000 0.000 0.000 0.000 0.000 0.024 0.249 0.338 0.291 0.095
+Heart / love items       426 0.269 0.105 0.054 0.068 0.057 0.044 0.047 0.054 0.051 0.040 0.049 0.162
+        All hidden      1901 0.091 0.055 0.052 0.071 0.088 0.093 0.119 0.151 0.104 0.055 0.049 0.072
+{
+  "dataset": "retail",
+  "config": {
+    "rho": 0.02,
+    "sigma_min": 10,
+    "kappa": 5,
+    "Ws": [
+      7,
+      30,
+      90
+    ],
+    "W": 30,
+    "max_len": 4,
+    "beta": 0.25,
+    "ls": 0.005,
+    "shuffles": 3,
+    "years": [
+      2010,
+      2011
+    ]
+  },
+  "baskets": 36597,
+  "items": 4619,
+  "days": 739,
+  "first": "2009-12-01",
+  "last": "2011-12-09",
+  "mean_basket": 20.9342295816597,
+  "lead": 30,
+  "events": 13,
+  "m0": 31,
+  "m0_items": 196,
+  "any_event_base": 0.4844384303112314,
+  "hidden_r_event_mean": 0.37429118229569686,
+  "hidden_above_base": 0.40399789584429247,
+  "m0_in_m2": 1.0,
+  "concentration": {
+    "median_top_customer_share": 0.05263157894736842,
+    "share_patterns_one_customer_majority": 0.06943713834823777
+  },
+  "no_kappa": {
+    "hidden": 7959,
+    "one_customer_majority": 0.7777358964694057
+  },
+  "frequent_within_lifetime": 0.047869542346133616
+}

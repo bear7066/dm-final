@@ -1,0 +1,110 @@
+cjtype: 140,941 baskets, 2,219 items, 365 days
+  W=7: {'candidates': 25129, 'pruned_subset': 2718, 'pruned_interval': 21, 'counted': 23712, 'dense': 459, 'seconds': 3.05}
+  W=30: {'candidates': 6444, 'pruned_subset': 452, 'pruned_interval': 0, 'counted': 6773, 'dense': 236, 'seconds': 1.36}
+  W=90: {'candidates': 1120, 'pruned_subset': 262, 'pruned_interval': 1, 'counted': 1300, 'dense': 188, 'seconds': 0.43}
+── q1
+ W  dense  in_m0  hidden  hidden_ratio  shuffled_dense  shuffled_hidden  beyond_chance
+ 7    199     28     171      0.859296       84.666667        56.666667       0.668616
+30     61     28      33      0.540984       42.000000        14.000000       0.575758
+90     46     28      18      0.391304       34.000000         6.000000       0.666667
+── methods
+method  itemsets  hidden_found            time  hidden_share
+    M0        28             0            none      0.000000
+    M1        56            28           month      0.848485
+    M2        61            33        interval      1.000000
+    M3       468            29            none      0.878788
+    M4         0             0 n/a (< 2 years)      0.000000
+── q2
+            event     base  tied  tied_share  shuffled_tied  shuffled_share  enrichment
+        Christmas 0.021918     6    0.181818       1.000000        0.071429    2.545455
+           Easter 0.021918     4    0.121212       2.666667        0.190476    0.636364
+     Father's Day 0.021918     3    0.090909       1.000000        0.071429    1.272727
+        Halloween 0.021918     1    0.030303       0.000000        0.000000         NaN
+ Independence Day 0.021918     0    0.000000       0.000000        0.000000         NaN
+        Labor Day 0.021918     2    0.060606       1.000000        0.071429    0.848485
+     Memorial Day 0.021918     3    0.090909       0.666667        0.047619    1.909091
+Mother's Day (US) 0.021918     1    0.030303       0.333333        0.023810    1.272727
+         New Year 0.002740     5    0.151515       0.000000        0.000000         NaN
+       Super Bowl 0.021918     1    0.030303       0.333333        0.023810    1.272727
+     Thanksgiving 0.021918     0    0.000000       0.333333        0.023810    0.000000
+  Valentine's Day 0.021918     0    0.000000       0.000000        0.000000         NaN
+         no event      NaN     7    0.212121       6.666667        0.476190    0.445455
+── return
+Empty DataFrame
+Columns: [event, tied, both_years, share]
+Index: []
+── q3
+ W  hidden  intervals_per_pattern   mean_len  median_len  at_most_one_event  tied_share  cross_month  missed_by_m1  seconds  counted  pruned_interval  pruned_subset
+ 7     171               3.596491  13.117073        10.0           0.908943    0.742690     0.362602      0.836257     3.05    23712               21           2718
+30      33               1.666667  68.090909        55.0           0.272727    0.787879     0.963636      0.151515     1.36     6773                0            452
+90      18               1.166667 138.809524       125.0           0.000000    0.666667     1.000000      0.000000     0.43     1300                1            262
+── rules
+                rule  dense  threshold  busiest_share
+       count (paper)     63        NaN       0.205619
+local support (ours)     61        NaN       0.196391
+── cases
+                                                                        pattern                                               codes  size  global_support  peak_support     rise  intervals      first                  longest  dense_days        event  baskets_dense  life_support  customers_dense  top_customer_share
+                Eggs / Eggs - Medium + Fluid Milk Products / Fluid Milk White O                 EGGS - MEDIUM+FLUID MILK WHITE ONLY     2        0.009380      0.020821 2.219787          1 2017-04-28 2017-04-28 .. 2017-05-30          33 Memorial Day            258      0.009380              211            0.011628
+Baked Bread/Buns/Rolls / Hamburger Buns + Baked Bread/Buns/Rolls / Hot Dog Buns                         HAMBURGER BUNS+HOT DOG BUNS     2        0.011622      0.022613 1.945767          1 2017-05-17 2017-05-17 .. 2017-07-30          75 Father's Day            604      0.011622              430            0.009934
+                 Fluid Milk Products / Fluid Milk White O + Grapes / Grapes Red                    FLUID MILK WHITE ONLY+GRAPES RED     2        0.011317      0.020987 1.854522          1 2017-05-07 2017-05-07 .. 2017-06-14          39 Memorial Day            271      0.011317              215            0.014760
+                              Tropical Fruit / Bananas + Berries / Strawberries                                BANANAS+STRAWBERRIES     2        0.013878      0.025527 1.839333          1 2017-02-10 2017-02-10 .. 2017-06-20         131       Easter           1057      0.013878              484            0.025544
+              Fluid Milk Products / Fluid Milk White O + Berries / Strawberries                  FLUID MILK WHITE ONLY+STRAWBERRIES     2        0.015120      0.026455 1.749723          1 2017-02-07 2017-02-07 .. 2017-08-02         177       Easter           1442      0.015120              621            0.013870
+Fluid Milk Products / Fluid Milk White O + Soup / Rts Soup: Chunky/Homestyle Et FLUID MILK WHITE ONLY+RTS SOUP: CHUNKY/HOMESTYLE ET     2        0.013374      0.020869 1.560401          1 2017-10-06 2017-10-06 .. 2017-11-20          46    Halloween            348      0.013374              249            0.014368
+            Fluid Milk Products / Fluid Milk White O + Sugars/Sweetners / Sugar                         FLUID MILK WHITE ONLY+SUGAR     2        0.016092      0.024665 1.532743          1 2017-10-24 2017-10-24 .. 2017-12-31          69    Christmas            578      0.016092              428            0.008651
+               Cheese / Cream Cheese + Fluid Milk Products / Fluid Milk White O                  CREAM CHEESE+FLUID MILK WHITE ONLY     2        0.016248      0.024695 1.519863          1 2017-10-16 2017-10-16 .. 2017-12-31          77    Christmas            655      0.016248              420            0.012214
+── monthly
+  month  real  shuffled
+2017-01    14       6.7
+2017-02    17       8.7
+2017-03    14       9.3
+2017-04    13       9.7
+2017-05    15       8.7
+2017-06    12       7.3
+2017-07    12       6.7
+2017-08    13       9.0
+2017-09    13       9.7
+2017-10    13       7.3
+2017-11    12       7.0
+2017-12     9       6.3
+{
+  "dataset": "cjtype",
+  "config": {
+    "rho": 0.02,
+    "sigma_min": 10,
+    "kappa": 5,
+    "Ws": [
+      7,
+      30,
+      90
+    ],
+    "W": 30,
+    "max_len": 4,
+    "beta": 0.25,
+    "ls": 0.005,
+    "shuffles": 3,
+    "years": null
+  },
+  "baskets": 140941,
+  "items": 2219,
+  "days": 365,
+  "first": "2017-01-01",
+  "last": "2017-12-31",
+  "mean_basket": 8.6589494895027,
+  "lead": 7,
+  "events": 12,
+  "m0": 28,
+  "m0_items": 102,
+  "any_event_base": 0.24383561643835616,
+  "hidden_r_event_mean": 0.2647865872615003,
+  "hidden_above_base": 0.6060606060606061,
+  "m0_in_m2": 1.0,
+  "concentration": {
+    "median_top_customer_share": 0.014367816091954023,
+    "share_patterns_one_customer_majority": 0.0
+  },
+  "no_kappa": {
+    "hidden": 33,
+    "one_customer_majority": 0.0
+  },
+  "frequent_within_lifetime": 0.0
+}

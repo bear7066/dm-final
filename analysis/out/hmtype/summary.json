@@ -1,0 +1,42 @@
+{
+  "dataset": "hmtype",
+  "config": {
+    "rho": 0.02,
+    "sigma_min": 10,
+    "kappa": 5,
+    "Ws": [
+      7,
+      30,
+      90
+    ],
+    "W": 30,
+    "max_len": 4,
+    "beta": 0.25,
+    "ls": 0.005,
+    "shuffles": 3,
+    "years": null
+  },
+  "baskets": 332426,
+  "items": 121,
+  "days": 734,
+  "first": "2018-09-20",
+  "last": "2020-09-22",
+  "mean_basket": 2.200234037048847,
+  "lead": 14,
+  "events": 10,
+  "m0": 22,
+  "m0_items": 21,
+  "any_event_base": 0.20435967302452315,
+  "hidden_r_event_mean": 0.20699315019810544,
+  "hidden_above_base": 0.56,
+  "m0_in_m2": 1.0,
+  "concentration": {
+    "median_top_customer_share": 0.0037429257582427895,
+    "share_patterns_one_customer_majority": 0.0
+  },
+  "no_kappa": {
+    "hidden": 50,
+    "one_customer_majority": 0.0
+  },
+  "frequent_within_lifetime": 0.0
+}

@@ -1,0 +1,45 @@
+{
+  "dataset": "retail",
+  "config": {
+    "rho": 0.02,
+    "sigma_min": 10,
+    "kappa": 5,
+    "Ws": [
+      7,
+      30,
+      90
+    ],
+    "W": 30,
+    "max_len": 4,
+    "beta": 0.25,
+    "ls": 0.005,
+    "shuffles": 3,
+    "years": [
+      2010,
+      2011
+    ]
+  },
+  "baskets": 36597,
+  "items": 4619,
+  "days": 739,
+  "first": "2009-12-01",
+  "last": "2011-12-09",
+  "mean_basket": 20.9342295816597,
+  "lead": 30,
+  "events": 13,
+  "m0": 31,
+  "m0_items": 196,
+  "any_event_base": 0.4844384303112314,
+  "hidden_r_event_mean": 0.37429118229569686,
+  "hidden_above_base": 0.40399789584429247,
+  "m0_in_m2": 1.0,
+  "concentration": {
+    "median_top_customer_share": 0.05263157894736842,
+    "share_patterns_one_customer_majority": 0.06943713834823777
+  },
+  "no_kappa": {
+    "hidden": 7959,
+    "one_customer_majority": 0.7777358964694057
+  },
+  "frequent_within_lifetime": 0.047869542346133616
+}

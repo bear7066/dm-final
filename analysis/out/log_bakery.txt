@@ -1,0 +1,88 @@
+bakery: 9,465 baskets, 94 items, 162 days
+  W=7: {'candidates': 486, 'pruned_subset': 214, 'pruned_interval': 10, 'counted': 319, 'dense': 92, 'seconds': 0.01}
+  W=30: {'candidates': 235, 'pruned_subset': 116, 'pruned_interval': 1, 'counted': 161, 'dense': 62, 'seconds': 0.01}
+── q1
+ W  dense  in_m0  hidden  hidden_ratio  shuffled_dense  shuffled_hidden  beyond_chance
+ 7     51     14      37      0.725490       32.666667        18.666667       0.495495
+30     29     14      15      0.517241       22.333333         8.333333       0.444444
+── methods
+method  itemsets  hidden_found            time  hidden_share
+    M0        14             0            none      0.000000
+    M1        34            17           month      0.459459
+    M2        51            37        interval      1.000000
+    M3        34            16            none      0.432432
+    M4         0             0 n/a (< 2 years)      0.000000
+── q2
+            event     base  tied  tied_share  shuffled_tied  shuffled_share  enrichment
+        Christmas 0.049383     2    0.054054       2.000000        0.107143    0.504505
+           Easter 0.006173     1    0.027027       2.333333        0.125000    0.216216
+        Halloween 0.012346     6    0.162162       2.333333        0.125000    1.297297
+Mother's Day (UK) 0.049383     6    0.162162       1.666667        0.089286    1.816216
+         New Year 0.049383     1    0.027027       0.000000        0.000000         NaN
+  Valentine's Day 0.049383     4    0.108108       2.000000        0.107143    1.009009
+         no event      NaN    17    0.459459       8.333333        0.446429    1.029189
+── return
+Empty DataFrame
+Columns: [event, tied, both_years, share]
+Index: []
+── q3
+ W  hidden  intervals_per_pattern  mean_len  median_len  at_most_one_event  tied_share  cross_month  missed_by_m1  seconds  counted  pruned_interval  pruned_subset
+ 7      37               2.189189 13.580247        11.0           0.962963    0.540541     0.407407      0.540541     0.01      319               10            214
+30      15               1.400000 54.571429        45.0           0.428571    0.466667     1.000000      0.266667     0.01      161                1            116
+── rules
+                rule  dense  threshold  busiest_share
+       count (paper)     58        NaN       0.248729
+local support (ours)     51        NaN       0.222222
+── cases
+                   pattern                    codes  size  global_support  peak_support      rise  intervals      first                  longest  dense_days             event  baskets_dense  life_support
+          Brownie + Muffin           Brownie+Muffin     2        0.001796      0.023438 13.049173          1 2016-11-07 2016-11-07 .. 2016-11-17          11          no event             12      0.001869
+   Coffee + Vegan Mincepie    Coffee+Vegan mincepie     2        0.003170      0.032419 10.228180          1 2016-12-11 2016-12-11 .. 2016-12-21          11         Christmas             14      0.005816
+              Coffee + Jam               Coffee+Jam     2        0.004120      0.031153  7.560508          1 2016-10-30 2016-10-30 .. 2016-11-10          12         Halloween             23      0.004134
+          Coffee + Tartine           Coffee+Tartine     2        0.003064      0.021544  7.031511          1 2016-10-30 2016-10-30 .. 2016-11-10          12         Halloween             20      0.008664
+    Bread + Spanish Brunch     Bread+Spanish Brunch     2        0.004754      0.026190  5.508730          1 2017-03-19 2017-03-19 .. 2017-03-25           7 Mother's Day (UK)             11      0.009562
+      Spanish Brunch + Tea       Spanish Brunch+Tea     2        0.004649      0.025000  5.377841          1 2017-02-17 2017-02-17 .. 2017-02-23           7          no event             10      0.009350
+Coffee + Hearty & Seasonal Coffee+Hearty & Seasonal     2        0.005705      0.028902  5.065832          3 2016-10-30 2016-10-30 .. 2016-11-11          30         Halloween             46      0.011429
+            Coffee + Salad             Coffee+Salad     2        0.006550      0.028278  4.316900          1 2017-04-02 2017-04-02 .. 2017-04-09           8            Easter             11      0.012485
+── monthly
+  month  real  shuffled
+2016-10     8       4.7
+2016-11    20      11.7
+2016-12    12      10.0
+2017-01    16       9.7
+2017-02    20      10.0
+2017-03    17       9.0
+2017-04    11       4.7
+{
+  "dataset": "bakery",
+  "config": {
+    "rho": 0.02,
+    "sigma_min": 10,
+    "kappa": 1,
+    "Ws": [
+      7,
+      30
+    ],
+    "W": 7,
+    "max_len": 4,
+    "beta": 0.25,
+    "ls": 0.005,
+    "shuffles": 3,
+    "years": null
+  },
+  "baskets": 9465,
+  "items": 94,
+  "days": 162,
+  "first": "2016-10-30",
+  "last": "2017-04-09",
+  "mean_basket": 1.995456946645536,
+  "lead": 7,
+  "events": 6,
+  "m0": 14,
+  "m0_items": 19,
+  "any_event_base": 0.20987654320987653,
+  "hidden_r_event_mean": 0.19317941422934098,
+  "hidden_above_base": 0.2972972972972973,
+  "m0_in_m2": 1.0,
+  "concentration": null,
+  "frequent_within_lifetime": 0.13513513513513514
+}

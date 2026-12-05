@@ -1,0 +1,42 @@
+{
+  "dataset": "cjtype",
+  "config": {
+    "rho": 0.02,
+    "sigma_min": 10,
+    "kappa": 5,
+    "Ws": [
+      7,
+      30,
+      90
+    ],
+    "W": 30,
+    "max_len": 4,
+    "beta": 0.25,
+    "ls": 0.005,
+    "shuffles": 3,
+    "years": null
+  },
+  "baskets": 140941,
+  "items": 2219,
+  "days": 365,
+  "first": "2017-01-01",
+  "last": "2017-12-31",
+  "mean_basket": 8.6589494895027,
+  "lead": 7,
+  "events": 12,
+  "m0": 28,
+  "m0_items": 102,
+  "any_event_base": 0.24383561643835616,
+  "hidden_r_event_mean": 0.2647865872615003,
+  "hidden_above_base": 0.6060606060606061,
+  "m0_in_m2": 1.0,
+  "concentration": {
+    "median_top_customer_share": 0.014367816091954023,
+    "share_patterns_one_customer_majority": 0.0
+  },
+  "no_kappa": {
+    "hidden": 33,
+    "one_customer_majority": 0.0
+  },
+  "frequent_within_lifetime": 0.0
+}

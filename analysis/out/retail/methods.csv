@@ -1,0 +1,6 @@
+method,itemsets,hidden_found,time,hidden_share
+M0,31,0,none,0.0
+M1,1321,1210,month,0.6365071015255129
+M2,1932,1901,interval,1.0
+M3,1082,618,none,0.3250920568122041
+M4,184,153,"month, every year",0.08048395581273014

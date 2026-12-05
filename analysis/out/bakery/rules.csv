@@ -1,0 +1,3 @@
+rule,dense,threshold,busiest_share
+count (paper),58,,0.24872935196950444
+local support (ours),51,,0.2222222222222222

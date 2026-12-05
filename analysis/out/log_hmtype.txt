@@ -1,0 +1,119 @@
+hmtype: 332,426 baskets, 121 items, 734 days
+  W=7: {'candidates': 935, 'pruned_subset': 56, 'pruned_interval': 18, 'counted': 960, 'dense': 152, 'seconds': 0.58}
+  W=30: {'candidates': 576, 'pruned_subset': 36, 'pruned_interval': 16, 'counted': 599, 'dense': 107, 'seconds': 0.5}
+  W=90: {'candidates': 304, 'pruned_subset': 17, 'pruned_interval': 8, 'counted': 340, 'dense': 77, 'seconds': 0.35}
+── q1
+ W  dense  in_m0  hidden  hidden_ratio  shuffled_dense  shuffled_hidden  beyond_chance
+ 7    112     22      90      0.803571       38.666667        16.666667       0.814815
+30     72     22      50      0.694444       25.333333         3.333333       0.933333
+90     45     22      23      0.511111       22.666667         0.666667       0.971014
+── methods
+method  itemsets  hidden_found              time  hidden_share
+    M0        22             0              none          0.00
+    M1        67            45             month          0.90
+    M2        72            50          interval          1.00
+    M3        24             8              none          0.16
+    M4        36            14 month, every year          0.28
+── q2
+          event     base  tied  tied_share  shuffled_tied  shuffled_share  enrichment
+   Black Friday 0.040872     3        0.06       0.000000             0.0         NaN
+      Christmas 0.040872     1        0.02       0.000000             0.0         NaN
+         Easter 0.040872    25        0.50       1.000000             0.3    1.666667
+      Midsummer 0.040872     9        0.18       0.000000             0.0         NaN
+Valentine's Day 0.040872     1        0.02       0.666667             0.2    0.100000
+       no event      NaN    11        0.22       1.666667             0.5    0.440000
+── return
+          event     years  tied  both_years    share
+   Black Friday 2018/2019     3           1 0.333333
+      Christmas 2018/2019     1           1 1.000000
+         Easter 2019/2020    25           8 0.320000
+      Midsummer 2019/2020     9           2 0.222222
+Valentine's Day 2019/2020     1           0 0.000000
+── q3
+ W  hidden  intervals_per_pattern   mean_len  median_len  at_most_one_event  tied_share  cross_month  missed_by_m1  seconds  counted  pruned_interval  pruned_subset
+ 7      90               4.011111  22.493075        14.0           0.947368    0.833333     0.534626           0.5     0.58      960               18             56
+30      50               2.020000  75.188119        59.0           0.702970    0.780000     1.000000           0.1     0.50      599               16             36
+90      23               1.478261 172.088235       164.0           0.088235    0.608696     1.000000           0.0     0.35      340                8             17
+── rules
+                rule  dense  threshold  busiest_share
+       count (paper)     82        NaN       0.295048
+local support (ours)     72        NaN       0.204604
+── cases
+                                                    pattern                    codes  size  global_support  peak_support     rise  intervals      first                  longest  dense_days     event  baskets_dense  life_support  customers_dense  top_customer_share
+Garment Lower Body / Shorts + Garment Upper Body / Vest Top          Shorts+Vest top     2        0.016301      0.054025 3.314168          2 2019-03-31 2020-03-14 .. 2020-08-21         317    Easter           4754      0.016301             3906            0.001472
+  Garment Upper Body / Blouse + Garment Lower Body / Shorts            Blouse+Shorts     2        0.008991      0.027326 3.039066          1 2019-04-16 2019-04-16 .. 2019-08-22         129 Midsummer           1456      0.008991             1338            0.002747
+   Garment Lower Body / Shorts + Swimwear / Swimwear Bottom   Shorts+Swimwear bottom     2        0.008564      0.025426 2.968809          1 2019-04-19 2019-04-19 .. 2019-08-16         120 Midsummer           1321      0.008564             1212            0.002271
+ Garment Lower Body / Shorts + Garment Upper Body / T-Shirt           Shorts+T-shirt     2        0.018651      0.054614 2.928263          2 2019-03-16 2019-03-16 .. 2019-09-04         340    Easter           5445      0.018651             4380            0.001286
+        Swimwear / Bikini Top + Garment Lower Body / Shorts        Bikini top+Shorts     2        0.007936      0.023116 2.912961          1 2019-05-28 2019-05-28 .. 2019-08-07          72 Midsummer            813      0.007936              771            0.003690
+   Garment Lower Body / Shorts + Garment Lower Body / Skirt             Shorts+Skirt     2        0.007842      0.022812 2.908871          1 2019-05-25 2019-05-25 .. 2019-07-29          66 Midsummer            759      0.007842              727            0.003953
+ Swimwear / Swimwear Bottom + Garment Upper Body / Vest Top Swimwear bottom+Vest top     2        0.008158      0.023338 2.860703          1 2019-05-26 2019-05-26 .. 2019-07-30          66 Midsummer            768      0.008158              729            0.003906
+    Garment Full Body / Dress + Garment Lower Body / Shorts             Dress+Shorts     2        0.017252      0.047595 2.758830          2 2019-03-24 2020-03-13 .. 2020-08-28         329    Easter           5047      0.017252             4037            0.001783
+── monthly
+  month  real  shuffled
+2018-09    13       1.0
+2018-10    13       1.3
+2018-11    11       1.7
+2018-12     7       1.0
+2019-01    13       1.0
+2019-02    14       1.3
+2019-03     9       1.3
+2019-04    16       1.3
+2019-05    20       1.0
+2019-06    21       0.7
+2019-07    21       1.3
+2019-08    23       1.3
+2019-09    18       0.3
+2019-10    14       0.7
+2019-11     3       0.7
+2019-12     4       0.7
+2020-01     5       0.7
+2020-02     6       0.3
+2020-03    28       1.0
+2020-04    30       1.7
+2020-05    23       1.3
+2020-06    11       1.0
+2020-07    10       1.0
+2020-08    10       0.7
+2020-09     6       0.3
+{
+  "dataset": "hmtype",
+  "config": {
+    "rho": 0.02,
+    "sigma_min": 10,
+    "kappa": 5,
+    "Ws": [
+      7,
+      30,
+      90
+    ],
+    "W": 30,
+    "max_len": 4,
+    "beta": 0.25,
+    "ls": 0.005,
+    "shuffles": 3,
+    "years": null
+  },
+  "baskets": 332426,
+  "items": 121,
+  "days": 734,
+  "first": "2018-09-20",
+  "last": "2020-09-22",
+  "mean_basket": 2.200234037048847,
+  "lead": 14,
+  "events": 10,
+  "m0": 22,
+  "m0_items": 21,
+  "any_event_base": 0.20435967302452315,
+  "hidden_r_event_mean": 0.20699315019810544,
+  "hidden_above_base": 0.56,
+  "m0_in_m2": 1.0,
+  "concentration": {
+    "median_top_customer_share": 0.0037429257582427895,
+    "share_patterns_one_customer_majority": 0.0
+  },
+  "no_kappa": {
+    "hidden": 50,
+    "one_customer_majority": 0.0
+  },
+  "frequent_within_lifetime": 0.0
+}

@@ -5,7 +5,8 @@ a count-based density threshold (sigma purchases per window) may flag itemsets
 as dense only because total traffic is high.
 
 Usage:
-    python analysis/weekly_orders.py data/online_retail_II.xlsx
+    python analysis/weekly_orders.py data/online_retail_II.xlsx   # first run builds the CSV cache
+    python analysis/weekly_orders.py                              # later runs
 
 Data: UCI Online Retail II, https://archive.ics.uci.edu/dataset/502/online+retail+ii
 Outputs: analysis/out/weekly_orders.csv, analysis/out/weekly_orders.png
@@ -15,22 +16,12 @@ from pathlib import Path
 
 import pandas as pd
 
+from common import load
+
 OUT = Path(__file__).parent / "out"
 
 
-def load(path: str) -> pd.DataFrame:
-    """Read both yearly sheets and keep product rows of non-cancelled invoices."""
-    sheets = pd.read_excel(path, sheet_name=None, dtype={"Invoice": str, "StockCode": str})
-    df = pd.concat(sheets.values(), ignore_index=True).drop_duplicates()
-    n_raw = len(df)
-    df = df[~df["Invoice"].str.startswith("C", na=False)]       # cancellations
-    df = df[df["Description"].notna() & (df["Quantity"] > 0)]   # no description / returns
-    df = df[df["StockCode"].str.match(r"^\d{5}", na=False)]     # drop POST, M, DOT, ...
-    print(f"rows: {n_raw:,} raw -> {len(df):,} kept")
-    return df
-
-
-def main(path: str) -> None:
+def main(path: str | None) -> None:
     df = load(path)
     invoices = df.groupby("Invoice")["InvoiceDate"].min()
     weekly = invoices.dt.to_period("W").value_counts().sort_index()
@@ -70,4 +61,4 @@ def main(path: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
