@@ -1,0 +1,32 @@
+% Concept: a constant count threshold (paper) vs a threshold that follows traffic (ours).
+% Traffic doubles in November; an item bought by a steady 1.5% of baskets crosses the
+% constant threshold only because there are more baskets, never the local-support one.
+\documentclass[border=4pt]{standalone}
+\input{theme}
+\begin{document}
+\begin{tikzpicture}[x=0.62cm, y=0.032cm]
+  % traffic per month (baskets), Jan..Dec, shaped like Online Retail II 2010
+  \def\traffic{{1050,1189,1654,1437,1489,1618,1512,1407,1795,2250,2727,1559}}
+  \foreach \m in {0,...,11} {
+    \pgfmathsetmacro{\n}{\traffic[\m] / 20}
+    \pgfmathsetmacro{\c}{0.015 * \traffic[\m]}   % steady item: 1.5% of baskets
+    \fill[rule!70] (\m + 0.12, 0) rectangle (\m + 0.88, \n);
+    \fill[primary] (\m + 0.3, 0) rectangle (\m + 0.7, \c);
+  }
+  \draw[muted] (0, 0) -- (12, 0);
+  % constant count threshold = rho x median traffic
+  \draw[accent, very thick, dashed] (0, 30.6) -- (12, 30.6)
+    node[right, align=left, font=\footnotesize\bfseries, text=accent] {count $\sigma$\\(paper)};
+  % local-support threshold rho x n_l
+  \draw[primarydark, very thick]
+    \foreach \m [count=\i from 0] in {1050,1189,1654,1437,1489,1618,1512,1407,1795,2250,2727,1559}
+      {\ifnum\i=0 (\i + 0.5, \m * 0.02) \else -- (\i + 0.5, \m * 0.02) \fi};
+  \node[align=center, font=\footnotesize\bfseries, text=primarydark] at (6.6, 52) {$\rho \cdot n_l$ (ours)};
+  \foreach \m [count=\i from 0] in {J,F,M,A,M,J,J,A,S,O,N,D}
+    \node[small, below] at (\i + 0.5, 0) {\m};
+  \node[lab, anchor=south west, align=left] at (0, 140)
+    {\textcolor{rule!90!ink}{\rule{6pt}{6pt}} baskets in the window (scaled) \quad
+     \textcolor{primary}{\rule{6pt}{6pt}} steady item, 1.5\% of baskets};
+  \draw[arr, accent] (10.5, 70) -- (10.5, 46) node[pos=0, above, lab, text=accent] {crosses $\sigma$ in Oct--Nov};
+\end{tikzpicture}
+\end{document}

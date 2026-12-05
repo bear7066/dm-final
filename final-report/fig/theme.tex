@@ -1,0 +1,21 @@
+% Shared preamble for the concept figures: steel-blue-dots colors and the deck's font.
+% Build: xelatex <fig>.tex, then pdftocairo -svg <fig>.pdf <fig>.svg (see build-figs.sh).
+\usepackage{fontspec}
+\setmainfont{LibertinusSerif}[Path=fonts/, Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, decorations.pathreplacing}
+\definecolor{primary}{HTML}{3F6FA3}
+\definecolor{primarydark}{HTML}{2A5078}
+\definecolor{accent}{HTML}{C0567A}
+\definecolor{ink}{HTML}{4A5360}
+\definecolor{muted}{HTML}{7C8896}
+\definecolor{rule}{HTML}{C3D5E6}
+\definecolor{bg}{HTML}{F9FBFD}
+\color{ink}
+\tikzset{
+  lab/.style={font=\footnotesize, text=ink},
+  small/.style={font=\scriptsize, text=muted},
+  head/.style={font=\small\bfseries, text=primarydark},
+  arr/.style={-{Stealth[length=5pt]}, thick, muted},
+}

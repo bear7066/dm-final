@@ -1,0 +1,25 @@
+% Concept: the shuffle control. Basket days are permuted, so daily traffic and every basket's
+% content stay the same, but the link between items and time is gone. What is still dense
+% there is dense by chance.
+\documentclass[border=4pt]{standalone}
+\input{theme}
+\begin{document}
+\begin{tikzpicture}[x=0.36cm, y=0.5cm]
+  \def\axis#1{\draw[rule] (0, #1) -- (24, #1);}
+  \node[head, anchor=east] at (-0.6, 2.4) {Real};
+  \axis{2}
+  \foreach \t in {2, 6.5, 11, 15.5, 20} \fill[muted!60] (\t, 2) rectangle +(0.35, 0.8);
+  \foreach \t in {16.2, 16.8, 17.3, 17.9, 18.4, 19} \fill[accent] (\t, 2) rectangle +(0.35, 0.8);
+  \draw[accent, thick, rounded corners=2pt] (15.9, 1.85) rectangle (19.7, 3.05);
+  \node[lab, text=accent, anchor=west] at (24.6, 2.4) {dense: real structure \emph{or} chance};
+  \node[head, anchor=east] at (-0.6, 0.4) {Shuffled};
+  \axis{0}
+  \foreach \t in {1.2, 4, 6.5, 9.4, 11, 13.1, 15.5, 18, 20, 22.6, 7.8}
+    \fill[muted!60] (\t, 0) rectangle +(0.35, 0.8);
+  \node[lab, anchor=west] at (24.6, 0.4) {dense here: chance only};
+  \draw[arr] (12, 1.85) -- (12, 1.0) node[midway, right, small] {permute basket days};
+  \node[small, anchor=north west, align=left] at (0, -0.4)
+    {Traffic per day and basket contents unchanged. \;
+     Beyond chance $= 1 - \textrm{hidden}_\textrm{shuffled} / \textrm{hidden}_\textrm{real}$};
+\end{tikzpicture}
+\end{document}

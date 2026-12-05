@@ -1,0 +1,32 @@
+% Concept: one customer re-ordering the same set fills a window by count alone.
+% Top: 14 orders of {parasol, T-light, ...}, all from one customer -> dense by count, rejected by kappa.
+% Bottom: 14 orders from 12 customers -> dense, kept.
+\documentclass[border=4pt]{standalone}
+\input{theme}
+\begin{document}
+\begin{tikzpicture}[x=0.36cm, y=0.5cm]
+  \def\row#1#2#3{%
+    \draw[rule, rounded corners=2pt, fill=white] (0, #1 - 0.55) rectangle (30, #1 + 0.55);
+    \node[head, anchor=east] at (-0.6, #1) {#2};
+    #3
+  }
+  % one customer: all marks the same color
+  \row{3}{Burst}{%
+    \foreach \t in {1.5,3,4.2,6,7.5,9,10.2,12,14,16,18.5,21,24,27.5}
+      \fill[accent] (\t, 2.7) circle[radius=3.2pt];
+    \node[lab, anchor=west] at (30.6, 3) {14 orders, \textbf{1} customer \;$\Rightarrow$\; \textcolor{accent}{\textbf{rejected}}};
+  }
+  % many customers: colors vary (shades of the two theme hues)
+  \row{1}{Market}{%
+    \foreach \t/\c in {1.5/primary,3/accent,4.2/primarydark,6/muted,7.5/primary!60,9/accent!60,
+                       10.2/primarydark!70,12/primary,14/muted!70,16/accent,18.5/primary!40,
+                       21/primarydark,24/accent!40,27.5/muted}
+      \fill[\c] (\t, 0.7) circle[radius=3.2pt];
+    \node[lab, anchor=west] at (30.6, 1) {14 orders, \textbf{12} customers \;$\Rightarrow$\; \textcolor{primary}{\textbf{kept}}};
+  }
+  \draw[decorate, decoration={brace, mirror, amplitude=4pt}, muted] (0, 0.2) -- (30, 0.2)
+    node[midway, below=4pt, small] {one window of $W = 30$ days};
+  \node[lab, anchor=west, align=left] at (0, 4.6)
+    {Dense window: $\ge \rho$ of its baskets, $\ge \sigma_{\min}$ baskets, \textbf{and $\ge \kappa$ customers}};
+\end{tikzpicture}
+\end{document}

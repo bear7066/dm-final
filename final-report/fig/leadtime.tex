@@ -1,0 +1,30 @@
+% Concept with data: the shop's customers are gift shops, so Christmas demand arrives months
+% early. Bars: share of dense days per month for hidden patterns with Christmas items and with
+% heart / love items (analysis/out/retail/named_months.csv, W = 30).
+\documentclass[border=4pt]{standalone}
+\input{theme}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=13cm, height=4.6cm, ybar=0pt, bar width=7pt, ymin=0, ymax=0.42,
+      xtick={1,...,12}, xticklabels={Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec},
+      ytick={0,0.1,0.2,0.3,0.4}, yticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber{\pgfmathresult}\%},
+      tick label style={font=\scriptsize, text=muted}, axis line style={muted},
+      major tick style={draw=none}, ymajorgrids, grid style={rule, thin},
+      axis x line*=bottom, axis y line*=left, enlarge x limits=0.05,
+      ylabel={share of dense days}, ylabel style={font=\scriptsize, text=muted},
+      legend style={draw=none, fill=none, font=\scriptsize, text=ink, at={(0.2,0.97)}, anchor=north west},
+      legend cell align=left, clip=false]
+    % Christmas lead-up window used by R_event: Nov 25 - Dec 25
+    \fill[rule!45] (axis cs:11.8,0) rectangle (axis cs:12.5,0.42);
+    \node[small, anchor=north, align=center] at (axis cs:12.15,0.415) {lead-up\\window};
+    \addplot[fill=accent, draw=none] table[x=m, y=xmas, col sep=comma] {leadtime.csv};
+    \addplot[fill=primary!70, draw=none] table[x=m, y=heart, col sep=comma] {leadtime.csv};
+    \legend{Christmas items (73 patterns), Heart / love items (426)}
+    \draw[accent, thick, decorate, decoration={brace, amplitude=4pt}] (axis cs:8.6,0.355) -- (axis cs:11.4,0.355)
+      node[midway, above=4pt, font=\scriptsize\bfseries, text=accent] {88\% in Sep--Nov};
+  \end{axis}
+\end{tikzpicture}
+\end{document}
