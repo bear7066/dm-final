@@ -2,10 +2,10 @@
 // Method follows Takahashi et al., "Exact Mining of Dense Patterns via Direct Evaluation of Local
 // Interval Frequency Using a Sliding Window", arXiv:2604.24122 (2026). Every paper number below is
 // quoted from that paper; nothing on our own dataset has been measured yet.
-// Build: typst compile final-proposal.typ
+// Build from the repo root: typst compile --root . final-proposal/final-proposal.typ
 
-#import "slide-kit/core.typ": *
-#import "slide-kit/themes.typ": steel-blue-dots
+#import "../slide-kit/core.typ": *
+#import "../slide-kit/themes.typ": steel-blue-dots
 
 #let theme = steel-blue-dots
 #let title-slide = title-slide.with(theme: theme)
