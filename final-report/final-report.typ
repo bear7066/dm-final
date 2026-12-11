@@ -27,6 +27,9 @@
 #let thin = 0.3pt + theme.border
 #let paper-url = "https://arxiv.org/abs/2604.24122"
 #let uci-url = "https://archive.ics.uci.edu/dataset/502/online+retail+ii"
+#let cj-url = "https://github.com/bradleyboehmke/completejourney"
+#let bakery-url = "https://www.kaggle.com/datasets/akashdeepkuila/bakery"
+#let hm-url = "https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data"
 #let blue-link(url, body) = link(url, underline(text(fill: rgb("#1a56db"), body)))
 #let note(body) = align(center, text(size: 11.5pt, fill: theme.muted)[#body])
 #let soft(body) = block(width: 100%, inset: 10pt, radius: 5pt, fill: theme.accent.lighten(92%), body)
@@ -89,31 +92,28 @@
       text(size: 11pt, fill: theme.primary, underline[Repo: github.com/bear7066/dm-final]))],
 )
 
-// ───────────────────────── Answers ─────────────────────────
+// ───────────────────────── Goals ─────────────────────────
 
-#let answer(n, key, body) = stack(dir: ttb, spacing: 10pt,
+// Same slide as final-proposal page 4, with the four datasets in the last lines.
+#let goal-q(n, key, body) = stack(dir: ttb, spacing: 10pt,
   line(length: 100%, stroke: 1.2pt + theme.accent),
   [#text(size: 28pt, weight: "bold", fill: theme.accent)[Q#n] #h(6pt) #heading2[#key]],
-  text(size: 15.5pt, body))
+  text(size: 15pt, body))
 
-#survey-slide([Answers], size: 15pt)[
-  #v(4pt)
-  #text(size: 19pt, weight: "bold", fill: theme.primary)[Find the itemsets that are frequent only inside some time interval, and report their relevance to the calendar or human events.]
+#survey-slide([#section-mark("objective")Goals], size: 13.5pt)[
+  #v(6pt)
+  #text(size: 20pt, weight: "bold", fill: theme.primary)[Find the itemsets that are frequent only inside some time interval, and report their relevance to the calendar or human events.]
   #v(1fr)
   #grid(columns: (1fr, 1fr, 1fr), column-gutter: 28pt,
-    answer(1, [Hidden], [
-      #rd(pct(q1W(30).hidden_ratio)) of dense patterns are missed by global FP-Growth; #rd(pct(q1W(30).beyond_chance)) of them are beyond chance.
-      M1/M3/M4 recover #pct(at(methods, "method", "M1").hidden_share), #pct(at(methods, "method", "M3").hidden_share), #pct(at(methods, "method", "M4").hidden_share).]),
-    answer(2, [When], [
-      Events show up #rd[early]: Christmas items are dense in Sep--Nov, heart items in Jan.
-      Few patterns return in both years (#pct(at(ret, "event", "Christmas").share)--#pct(at(ret, "event", "Halloween").share)).
-      Many follow seasons (lunch bags, hot water bottles), not event days.]),
-    answer(3, [Scale], [
-      $W = 7$: #n(q3W(7).hidden) bursts of #n(q3W(7).median_len) days, #pct(q3W(7).missed_by_m1) missed by monthly mining. \
-      $W = 90$: #n(q3W(90).hidden) seasons of #n(q3W(90).median_len) days, all found by M1.]))
+    goal-q(1, [Hidden], [Which itemsets are dense in some interval but infrequent over the whole dataset?]),
+    goal-q(2, [When], [Do their dense intervals line up with calendar events, or something else?]),
+    goal-q(3, [Scale], [How does the window size change what is found? Bi-yearly? Yearly? Monthly? Weekly?]))
   #v(1fr)
-  #note[Main setting: UCI Online Retail II, $rho = 2%$, $W = 30$ days. Three more datasets check the findings.]
-  #v(6pt)
+  #text(size: 15pt, weight: "bold")[#blue-link(uci-url)[UCI Online Retail II] #sym.dot.c #blue-link(cj-url)[Complete Journey] #sym.dot.c #blue-link(bakery-url)[Bread Basket] #sym.dot.c #blue-link(hm-url)[H&M]] \
+  #text(size: 13.5pt)[Four transaction datasets (gift wholesale, grocery, bakery, fashion) across Christmas, Valentine's Day, Mother's Day, ...]
+  // #v(8pt)
+  // #note[Method from #blue-link(paper-url)[Takahashi et al., arXiv:2604.24122 (2026)]. The paper tests it against promotion campaigns on grocery data. We apply it to a gift retailer and to the calendar.]
+  #v(8pt)
 ]
 
 // ───────────────────────── Data ─────────────────────────
@@ -121,61 +121,99 @@
 #let CJ = summary("cjtype")
 #let B = summary("bakery")
 #let HM = summary("hmtype")
-#survey-slide([Data], subtitle: [Four datasets, four kinds of shop], size: 14.5pt)[
+#survey-slide([Datasets], size: 14pt)[
   #v(1fr)
-  #align(center, rtable(columns: (auto, auto, auto, auto, auto, auto, auto), left-cols: 3, size: 14pt,
-    ([Dataset], [Shop], [Period], [Baskets], [Items], [Items / basket], [Basket]),
-    [#blue-link(uci-url)[*Online Retail II*]], [UK online gift wholesaler], [#R.first -- #R.last], n(R.baskets), n(R.items), d1(R.mean_basket), [invoice],
-    [*Complete Journey*], [US grocery chain, product type], [#CJ.first -- #CJ.last], n(CJ.baskets), n(CJ.items), d1(CJ.mean_basket), [receipt],
-    [*Bread Basket*], [UK bakery, one shop], [#B.first -- #B.last], n(B.baskets), n(B.items), d1(B.mean_basket), [receipt],
-    [*H&M*], [Fashion, product type, 50k customers], [#HM.first -- #HM.last], n(HM.baskets), n(HM.items), d1(HM.mean_basket), [customer-day],
-  ))
-  #v(1fr)
-  #grid(columns: (1fr, 1fr), column-gutter: 24pt,
-    [
-      #heading2[Cleaning]
-      - Online Retail II: drop cancellations, returns, non-products and invoices with no customer (8%, avg. 72 items each)
-      - Complete Journey: products #sym.arrow product types (2,219), one UPC per brand splits the same need
-      - Bread Basket: the revised file; `Bakery.csv` swaps day and month
-      - H&M: 50,000 random customers; articles #sym.arrow 121 product types
-    ],
-    [
-      #heading2[Events (lead-up window before each)]
-      - UK gift: Valentine's, Mother's Day, Easter, Father's Day, Halloween, Christmas; *30 days* (shops stock ahead)
-      - US grocery / UK bakery: 12 / 6 holidays; *7 days*
-      - H&M: Black Friday, Christmas, Valentine's, Easter, Midsummer; *14 days*
-    ])
+  #rtable(columns: (auto, 1.1fr, auto, auto, auto, 2.3fr), left-cols: 3, size: 13pt,
+    ([Dataset], [Shop], [Period], [Itemsets], [Items], align(left)[Event]),
+    [#blue-link(uci-url)[*Online Retail II*]], [UK online gift wholesaler], [#R.first -- \ #R.last], n(R.baskets), n(R.items),
+      align(left)[Valentine's, Mother's Day, Easter, Father's Day, Halloween, Christmas],
+    [#blue-link(cj-url)[*Complete Journey*]], [US grocery chain, product type], [#CJ.first -- \ #CJ.last], n(CJ.baskets), n(CJ.items),
+      align(left)[New Year, Super Bowl, Valentine's, Easter, Mother's Day, Memorial Day, Father's Day, Independence Day, Labor Day, Halloween, Thanksgiving, Christmas],
+    [#blue-link(bakery-url)[*Bread Basket*]], [UK bakery, one shop], [#B.first -- \ #B.last], n(B.baskets), n(B.items),
+      align(left)[Halloween, Christmas, New Year, Valentine's, Mother's Day, Easter],
+    [#blue-link(hm-url)[*H&M*]], [Fashion, product type, 50k customers], [#HM.first -- \ #HM.last], n(HM.baskets), n(HM.items),
+      align(left)[Black Friday, Christmas, Valentine's, Easter, Midsummer],
+  )
+  #v(14pt)
+  All four datasets use the same cleaning: one transaction per receipt (H&M: per customer and day), each item counted once per transaction, returns and non-product lines dropped.
   #v(1fr)
 ]
 
 // ───────────────────────── Method ─────────────────────────
 
-#survey-slide([Method], subtitle: [#blue-link(paper-url)[Apriori-window], with a density rule that survives real data], size: 14.5pt)[
+// Five methods, drawn as in final-proposal page 6: how each one counts the same purchases.
+#let band(a, b, color, h: 16pt, dy: 0pt, stroke: none, body) = place(left + top, dx: a * 100%, dy: dy,
+  rect(width: (b - a) * 100%, height: h, radius: 2pt, inset: 0pt, fill: color, stroke: stroke, align(center + horizon, body)))
+#let marks(ts, color, h: 12pt, dy: 0pt) = for t in ts {
+  place(left + top, dx: t * 100%, dy: dy, rect(width: 1.5pt, height: h, fill: color))
+}
+#let burst = (0.07, 0.31, 0.52, 0.7, 0.885, 0.893, 0.901, 0.908, 0.914, 0.922, 0.93, 0.938, 0.946, 0.954)
+#let msapriori-url = "https://doi.org/10.1145/312129.312274"
+#let calendar-url = "https://doi.org/10.1016/S0169-023X(02)00135-0"
+#let cmp-h = 32pt
+#let cmp-row(label, sub, found, body) = grid(
+  columns: (250pt, 1fr), column-gutter: 16pt, align: horizon,
+  [#text(size: 14pt, weight: "bold", fill: theme.primary)[#label] \ #text(size: 11pt, fill: theme.text)[#sub]],
+  box(width: 100%, height: cmp-h, { body; marks(burst, if found { theme.accent } else { theme.text }, h: 16pt, dy: 8pt) }))
+#let month-boxes(hot, hot-fill) = for m in range(12) {
+  band(m / 12, (m + 1) / 12, if m in hot { hot-fill } else { white }, h: cmp-h, stroke: 0.7pt + theme.muted)[]
+}
+
+#survey-slide([Methodologies], size: 12.5pt)[
   #v(1fr)
-  #grid(columns: (1.25fr, 1fr), column-gutter: 22pt,
+  #cmp-row([M0 Global], [FP-Growth on all transactions], false,
+    band(0, 1, white, h: cmp-h, stroke: 0.7pt + theme.muted)[])
+  #v(7pt)
+  #cmp-row([M1 Monthly], [FP-Growth per calendar month], false, month-boxes((10, 11), theme.muted.lighten(70%)))
+  #v(7pt)
+  #cmp-row([M2 Sliding window], [#blue-link(paper-url)[Apriori-window]], true, {
+    place(left + horizon, line(length: 100%, stroke: 0.6pt + theme.border))
+    band(0.874, 0.962, theme.accent.lighten(82%), h: cmp-h, stroke: 0.8pt + theme.accent)[]
+  })
+  #v(7pt)
+  #cmp-row([M3 #blue-link(msapriori-url)[MSApriori]], [A minimum support per item, no time], false,
+    band(0, 1, theme.primary.lighten(88%), h: cmp-h, stroke: 0.7pt + theme.muted)[])
+  #v(7pt)
+  #cmp-row([M4 #blue-link(calendar-url)[Calendar-based rules]], [M1 itemsets frequent in the same month of every year], false,
+    month-boxes((10, 11), theme.primary.lighten(80%)))
+  #v(3pt)
+  #grid(columns: (250pt, 1fr), column-gutter: 16pt,
+    [], grid(columns: (1fr,) * 12, align: center, ..("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec").map(m => text(size: 10pt, fill: theme.text)[#m])))
+  #v(14pt)
+  #text(size: 13.5pt)[Only M2 returns an #text(fill: theme.accent, weight: "bold")[interval]. M1 and M4 return a month, M0 and M3 no time at all.]
+  #v(1fr)
+]
+
+// Values from CONFIG in analysis/run_experiments.py (retail, cjtype, hmtype; bakery differs as noted).
+#survey-slide([Configurations of all exps], size: 12pt)[
+  #v(1fr)
+  #grid(columns: (1.45fr, 1fr), column-gutter: 22pt,
     [
-      #heading2[A window $[l, l + W)$ is dense for $X$ when]
+      #table(columns: (auto, auto, 1fr), inset: (x: 6pt, y: 4.5pt), align: (left, left, left),
+        stroke: (x, _) => (left: if x > 0 { thin }),
+        table.hline(stroke: hl), table.header(text(weight: "bold")[Parameter], text(weight: "bold")[Value], text(weight: "bold")[Meaning]), table.hline(stroke: hl),
+        [$rho$ (M0, M1, M2)], [2%], [Minimum support: share of the transactions in scope],
+        [$W$ (M2)], [7, 30, 90 days], [Sliding-window length; main results use 30],
+        [Rules #rd[1]–#rd[3] (M2)], [#rd[1] #sym.gt.eq $rho dot n_l$ itemsets \ #rd[2] #sym.gt.eq $sigma_min = 10$ itemsets \ #rd[3] #sym.gt.eq $kappa = 5$ customers], [All counted with $X$ in the window; $n_l$ = transactions in it],
+        [Lead-up (Q2)], [30 / 7 / 7 / 14 days], [Days before an event that count as its window (Online Retail II / Complete Journey / Bread Basket / H&M)],
+        [Event tie (Q2)], [lift #sym.gt.eq 2], [Share of a pattern's dense days in the event's windows, over the event's share of all days],
+        table.hline(stroke: hl))
       #v(4pt)
-      #table(columns: (auto, 1fr), inset: (x: 6pt, y: 5pt), stroke: none,
-        rd[1], [baskets with $X$ #sym.gt.eq $rho dot n_l$ #h(4pt) #text(fill: theme.muted)[local support, $n_l$ = baskets in the window]],
-        rd[2], [baskets with $X$ #sym.gt.eq $sigma_min = 10$ #h(4pt) #text(fill: theme.muted)[no quiet-week noise]],
-        rd[3], [customers with $X$ #sym.gt.eq $kappa = 5$ #h(4pt) #text(fill: theme.muted)[no one-buyer bursts]])
-      All three hold for every subset of $X$ #sym.arrow the paper's pruning stays *exact*.
-      #v(8pt)
-      #heading2[Same $rho$ everywhere] \
-      M0 / M1 use min_sup $= rho = 2%$; M3 uses $"MIS"(i) = max(0.25 dot "sup"(i), 0.5%)$; M4 = M1 itemsets frequent in the same month of both years. Max length 4.
+      Bread Basket has no customer ids: $kappa = 1$, $W$ = 7 and 30 (main 7).
     ],
     [
+      #heading2[Dense window (M2)]
+      #v(2pt)
+      $[l, l + W)$ is dense for $X$ when rules #rd[1]–#rd[3] all hold. All three hold for every subset of $X$ #sym.arrow the paper's pruning stays *exact*.
+      #v(8pt)
       #heading2[Checks]
       - Paper example ($W = 10$, $sigma = 3$): dense interval $[0, 13]$ #sym.checkmark
-      - FP-Growth, Apriori-window, MSApriori = brute force on random data #sym.checkmark
+      - M0--M4 = brute force on random data #sym.checkmark
       #v(6pt)
       #heading2[Cost (Online Retail II)]
-      #rtable(columns: (auto, auto, auto, auto),
+      #rtable(columns: (auto, auto, auto, auto), size: 12pt,
         ([$W$], [Counted], [Pruned], [Seconds]),
         ..(7, 30, 90).map(W => (str(W), n(q3W(W).counted), n(float(q3W(W).pruned_interval) + float(q3W(W).pruned_subset)), q3W(W).seconds)).flatten())
-      #v(4pt)
-      #text(size: 11.5pt, fill: theme.muted)[Pure Python + NumPy, one laptop core.]
     ])
   #v(1fr)
 ]
@@ -184,12 +222,12 @@
 
 #let rc = at(rules, "rule", "count (paper)")
 #let rl = at(rules, "rule", "local support (ours)")
-#survey-slide([Finding 1: count follows traffic], subtitle: [Why rule 1 uses local support, not the paper's constant count $sigma$], size: 15pt)[
+#survey-slide([Finding 1: count follows traffic], size: 15pt)[
   #v(1fr)
   #grid(columns: (1.1fr, 1fr), column-gutter: 26pt, align: horizon,
     fig("rule", width: 100%),
     [
-      November has #rd[2.6×] the baskets of January. A constant $sigma$ calls an item dense there only because more people shop.
+      November has #rd[2.6×] the itemsets of January. A constant $sigma$ calls an item dense there only because more people shop.
       #v(10pt)
       #rtable(columns: (auto, auto, auto),
         ([Rule ($W = 30$)], [Dense patterns], [Dense days in busiest 20%]),
@@ -201,21 +239,20 @@
   #v(1fr)
 ]
 
-#survey-slide([Finding 2: one buyer is not a trend], subtitle: [Why rule 3 counts customers], size: 15pt)[
+#survey-slide([Finding 2: one buyer is not a trend], size: 15pt)[
   #v(1fr)
   #fig("kappa", width: 100%)
   #v(1fr)
   #grid(columns: (1fr, 1fr, 1fr), column-gutter: 24pt,
     stat(n(R.no_kappa.hidden), [hidden patterns at $W = 30$ without rule 3]),
-    stat(pct(R.no_kappa.one_customer_majority), [of them: one customer bought most of the baskets in the dense interval]),
+    stat(pct(R.no_kappa.one_customer_majority), [of them: one customer bought most of the itemsets in the dense interval]),
     stat([#n(hid30) / #pct(R.concentration.share_patterns_one_customer_majority)], [the same two numbers with $kappa = 5$], color: theme.primary))
   #v(1fr)
-  #text(size: 13pt, fill: theme.muted)[Wholesale buyers re-order the same set every few days. The proposal listed this as a risk; it was the largest one.]
 ]
 
 // ───────────────────────── Q1 ─────────────────────────
 
-#survey-slide([#text(fill: theme.accent)[Q1] Hidden], subtitle: [Which itemsets are dense in some interval but infrequent over the whole dataset?], size: 14.5pt)[
+#survey-slide([#text(fill: theme.accent)[Q1] Hidden], size: 14.5pt)[
   #grid(columns: (1.45fr, 1fr), column-gutter: 24pt,
     rtable(columns: (auto, auto, auto, auto, auto, auto), size: 12.5pt,
       ([$W$], [Dense (M2)], [Also in M0], [Hidden], [Shuffled hidden], [Beyond chance]),
@@ -232,12 +269,15 @@
 ]
 
 #let mrow(m, what) = { let r = at(methods, "method", m); ([*#m* #what], n(r.itemsets), [#n(r.hidden_found) (#pct(r.hidden_share))], r.time) }
-#survey-slide([Q1: what the other methods recover], subtitle: [Hidden patterns of M2 at $W = 30$: #n(hid30)], size: 15pt)[
+#let only = at(methods, "method", "Only M2")
+#survey-slide([Q1: what the other methods recover], size: 15pt)[
   #v(1fr)
   #align(center, rtable(columns: (auto, auto, auto, auto), size: 15pt,
     ([Method], [Itemsets (size #sym.gt.eq 2)], [Hidden recovered], [Says when]),
     ..mrow("M0", [Global FP-Growth]), ..mrow("M1", [Monthly FP-Growth]), ..mrow("M2", [Apriori-window]),
     ..mrow("M3", [MSApriori]), ..mrow("M4", [Calendar-based]),
+    table.hline(stroke: thin),
+    [#rd[Only M2]: in none of M0, M1, M3, M4], [], rd[#n(only.hidden_found) (#pct(only.hidden_share))], [interval],
   ))
   #v(1fr)
   #grid(columns: (1fr, 1fr, 1fr), column-gutter: 22pt,
@@ -250,7 +290,7 @@
 // ───────────────────────── Q2 ─────────────────────────
 
 #let ev-order = ("Valentine's Day", "Mother's Day (UK)", "Easter", "Father's Day", "Halloween", "Christmas", "no event")
-#survey-slide([#text(fill: theme.accent)[Q2] When], subtitle: [Do their dense intervals line up with calendar events, or something else?], size: 14.5pt)[
+#survey-slide([#text(fill: theme.accent)[Q2] When], size: 14.5pt)[
   #v(1fr)
   #grid(columns: (1.1fr, 1fr), column-gutter: 24pt,
     [
@@ -259,7 +299,6 @@
         ..ev-order.map(e => { let r = at(q2, "event", e);
           (e, if r.base == "" [--] else { pct(r.base) }, [#n(r.tied) (#pct(r.tied_share))], pct(r.shuffled_share),
            if r.enrichment == "" [--] else if float(r.enrichment) >= 2 { rd(x1(r.enrichment)) } else { x1(r.enrichment) }) }).flatten())
-      #text(size: 11.5pt, fill: theme.muted)[Days: share of all days in the event's lead-up windows. \ Enrichment: share of patterns / share in shuffled data.]
     ],
     [
       #heading2[Reading]
@@ -270,7 +309,7 @@
   #v(1fr)
 ]
 
-#survey-slide([Q2: gift shops buy months ahead], subtitle: [Where the dense days of named products fall (Online Retail II, $W = 30$)], size: 15pt)[
+#survey-slide([Q2: gift shops buy months ahead], size: 15pt)[
   #v(1fr)
   #align(center, fig("leadtime", width: 88%))
   #v(1fr)
@@ -358,7 +397,7 @@
     box(width: 100%, text(size: 9.5pt, fill: theme.muted)[Dec 2009 #h(1fr) Dec 2010 #h(1fr) Dec 2011]))
 }
 
-#survey-slide([Cases], subtitle: [Hidden patterns that rise most above their global support (#sym.gt.eq 10 customers, none with > 50%)], size: 14pt)[
+#survey-slide([Cases], size: 14pt)[
   #v(1fr)
   #rtable(columns: (1fr, auto, auto, auto, auto, auto), size: 12.5pt,
     ([Pattern], [Longest dense interval], [Global], [Peak local], [Rise], [Customers]),
@@ -369,7 +408,7 @@
 ]
 
 #let cv = cases.at(5)
-#survey-slide([Motivation 2, with data], subtitle: [#cv.pattern], size: 14pt)[
+#survey-slide([Motivation 2, with data], size: 14pt)[
   #v(1fr)
   #grid(columns: (1.5fr, 1fr), column-gutter: 26pt, align: horizon,
     [
@@ -389,7 +428,7 @@
 
 // ───────────────────────── Q3 ─────────────────────────
 
-#survey-slide([#text(fill: theme.accent)[Q3] Scale], subtitle: [How does the window size change what is found?], size: 15pt)[
+#survey-slide([#text(fill: theme.accent)[Q3] Scale], size: 15pt)[
   #v(1fr)
   #align(center, rtable(columns: (auto, auto, auto, auto, auto, auto), size: 15pt,
     ([$W$ (days)], [Hidden], [Intervals / pattern], [Median length], [Touch #sym.lt.eq 1 event], [Beyond chance]),
@@ -400,12 +439,11 @@
     [#heading2[$W = 30$: events] \ About 2 months; the best match for "what to stock before an event".],
     [#heading2[$W = 90$: seasons] \ About 5 months, spanning several events; M1 already finds them. Plan a catalog.])
   #v(1fr)
-  #text(size: 13pt, fill: theme.muted)[Larger $W$ averages away noise (beyond chance 87% #sym.arrow 94%) but also averages away timing.]
 ]
 
 // ───────────────────────── Check vs M1 ─────────────────────────
 
-#survey-slide([Check: the cost of a fixed month grid], subtitle: [Dense intervals of M2 against the monthly results of M1], size: 15pt)[
+#survey-slide([Check: the cost of a fixed month grid], size: 15pt)[
   #v(1fr)
   #align(center, fig("boundary", width: 80%))
   #v(1fr)
@@ -415,7 +453,6 @@
     [Hidden patterns M1 finds in *no* month], ..(7, 30, 90).map(W => if W == 7 { rd(pct(q3W(W).missed_by_m1)) } else { pct(q3W(W).missed_by_m1, d: if W == 90 { 1 } else { 0 }) }),
   ))
   #v(1fr)
-  #text(size: 13pt, fill: theme.muted)[A burst split by a month boundary is below $rho$ in both months. M1 loses #pct(q3W(7).missed_by_m1) of the weekly patterns and keeps the seasonal ones.]
 ]
 
 // ───────────────────────── Other datasets ─────────────────────────
@@ -429,7 +466,7 @@
 }
 #let cjc = out("cjtype", "cases")
 #let bc = out("bakery", "cases")
-#survey-slide([Do the findings carry over?], subtitle: [Same code, same rules; grocery, bakery and fashion], size: 14pt)[
+#survey-slide([Do the findings carry over?], size: 14pt)[
   #align(center, rtable(columns: (auto, auto, auto, auto, auto, auto, auto), size: 14pt,
     ([Dataset], [$W$], [Hidden], [Beyond chance], [Top rise], [M1 recovers], [M3 recovers]),
     [Online Retail II], [30], ..other("retail"),
@@ -448,7 +485,7 @@
       #heading2[Bread Basket: too small to trust]
       - Coffee + vegan mince pie: #bc.at(1).longest (Christmas)
       - Bread + Spanish brunch: the week before Mother's Day
-      - 9,465 baskets, 2 items each: half of the hidden patterns are chance.
+      - 9,465 itemsets, 2 items each: half of the hidden patterns are chance.
     ])
   #v(1fr)
   #soft[Local density is a #rd[gift and seasonal-goods] effect (gifts, summer clothes). Daily needs are rarely local, and M1 / M3 already find most of it.]
@@ -458,7 +495,7 @@
 #let hret = out("hmtype", "return")
 #let hm4 = at(out("hmtype", "methods"), "method", "M4")
 #let hcases = out("hmtype", "cases")
-#survey-slide([H&M: seasons that return, and a lockdown], subtitle: [Product types, 50,000 customers, $W = 30$], size: 14pt)[
+#survey-slide([H&M: seasons that return, and a lockdown], size: 14pt)[
   #v(1fr)
   #grid(columns: (1fr, 1.2fr), column-gutter: 24pt,
     [

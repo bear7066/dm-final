@@ -17,9 +17,9 @@
   \foreach \t in {1.2, 4, 6.5, 9.4, 11, 13.1, 15.5, 18, 20, 22.6, 7.8}
     \fill[muted!60] (\t, 0) rectangle +(0.35, 0.8);
   \node[lab, anchor=west] at (24.6, 0.4) {dense here: chance only};
-  \draw[arr] (12, 1.85) -- (12, 1.0) node[midway, right, small] {permute basket days};
+  \draw[arr] (12, 1.85) -- (12, 1.0) node[midway, right, small] {permute itemset days};
   \node[small, anchor=north west, align=left] at (0, -0.4)
-    {Traffic per day and basket contents unchanged. \;
+    {Traffic per day and itemset contents unchanged. \;
      Beyond chance $= 1 - \textrm{hidden}_\textrm{shuffled} / \textrm{hidden}_\textrm{real}$};
 \end{tikzpicture}
 \end{document}
