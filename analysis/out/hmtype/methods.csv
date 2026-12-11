@@ -4,3 +4,4 @@ M1,67,45,month,0.9
 M2,72,50,interval,1.0
 M3,24,8,none,0.16
 M4,36,14,"month, every year",0.28
+Only M2,5,5,interval,0.1

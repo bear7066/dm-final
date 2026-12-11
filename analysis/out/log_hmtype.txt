@@ -1,19 +1,20 @@
 hmtype: 332,426 baskets, 121 items, 734 days
-  W=7: {'candidates': 935, 'pruned_subset': 56, 'pruned_interval': 18, 'counted': 960, 'dense': 152, 'seconds': 0.58}
-  W=30: {'candidates': 576, 'pruned_subset': 36, 'pruned_interval': 16, 'counted': 599, 'dense': 107, 'seconds': 0.5}
-  W=90: {'candidates': 304, 'pruned_subset': 17, 'pruned_interval': 8, 'counted': 340, 'dense': 77, 'seconds': 0.35}
+  W=7: {'candidates': 935, 'pruned_subset': 56, 'pruned_interval': 18, 'counted': 960, 'dense': 152, 'seconds': 0.98}
+  W=30: {'candidates': 576, 'pruned_subset': 36, 'pruned_interval': 16, 'counted': 599, 'dense': 107, 'seconds': 0.8}
+  W=90: {'candidates': 304, 'pruned_subset': 17, 'pruned_interval': 8, 'counted': 340, 'dense': 77, 'seconds': 0.6}
 ── q1
  W  dense  in_m0  hidden  hidden_ratio  shuffled_dense  shuffled_hidden  beyond_chance
  7    112     22      90      0.803571       38.666667        16.666667       0.814815
 30     72     22      50      0.694444       25.333333         3.333333       0.933333
 90     45     22      23      0.511111       22.666667         0.666667       0.971014
 ── methods
-method  itemsets  hidden_found              time  hidden_share
-    M0        22             0              none          0.00
-    M1        67            45             month          0.90
-    M2        72            50          interval          1.00
-    M3        24             8              none          0.16
-    M4        36            14 month, every year          0.28
+ method  itemsets  hidden_found              time  hidden_share
+     M0        22             0              none          0.00
+     M1        67            45             month          0.90
+     M2        72            50          interval          1.00
+     M3        24             8              none          0.16
+     M4        36            14 month, every year          0.28
+Only M2         5             5          interval          0.10
 ── q2
           event     base  tied  tied_share  shuffled_tied  shuffled_share  enrichment
    Black Friday 0.040872     3        0.06       0.000000             0.0         NaN
@@ -31,9 +32,9 @@ Valentine's Day 0.040872     1        0.02       0.666667             0.2    0.1
 Valentine's Day 2019/2020     1           0 0.000000
 ── q3
  W  hidden  intervals_per_pattern   mean_len  median_len  at_most_one_event  tied_share  cross_month  missed_by_m1  seconds  counted  pruned_interval  pruned_subset
- 7      90               4.011111  22.493075        14.0           0.947368    0.833333     0.534626           0.5     0.58      960               18             56
-30      50               2.020000  75.188119        59.0           0.702970    0.780000     1.000000           0.1     0.50      599               16             36
-90      23               1.478261 172.088235       164.0           0.088235    0.608696     1.000000           0.0     0.35      340                8             17
+ 7      90               4.011111  22.493075        14.0           0.947368    0.833333     0.534626           0.5     0.98      960               18             56
+30      50               2.020000  75.188119        59.0           0.702970    0.780000     1.000000           0.1     0.80      599               16             36
+90      23               1.478261 172.088235       164.0           0.088235    0.608696     1.000000           0.0     0.60      340                8             17
 ── rules
                 rule  dense  threshold  busiest_share
        count (paper)     82        NaN       0.295048

@@ -6,7 +6,7 @@ from itertools import combinations
 
 import numpy as np
 
-from mining import apriori_window, fpgrowth, intervals, msapriori
+from mining import apriori_window, calendar_patterns, fpgrowth, intervals, monthly, msapriori
 
 
 def random_data(seed, n_baskets=300, n_items=12, T=60):
@@ -106,6 +106,24 @@ def test_msapriori(seed):
     assert got == want, (len(got), len(want))
 
 
+def test_monthly_and_calendar(seed):
+    """M1 and M4 against brute force: 3 years of 12 'months' of 5 days each."""
+    baskets, day, _ = random_data(seed, n_baskets=900, T=180)
+    month = [(int(d) // 60, int(d) % 60 // 5 + 1) for d in day]
+    m1 = monthly(baskets, month, rho=0.1, max_len=3)
+    for m in set(month):
+        bs = [b for b, mm in zip(baskets, month) if mm == m]
+        need = -(-len(bs) // 10)          # ceil(0.1 * len)
+        want = {p for p in all_itemsets(bs, 3) if sum(set(p) <= set(map(int, b)) for b in bs) >= need}
+        assert m1[m] == want, m
+    full = {m for m in m1 if m[0] < 2}    # pretend the third year is incomplete
+    m4 = calendar_patterns(m1, full)
+    for mo in range(1, 13):
+        assert m4[mo] == m1[(0, mo)] & m1[(1, mo)]
+    assert calendar_patterns(m1, {m for m in m1 if m[0] == 0}) == {}     # one year: no calendar pattern
+    assert any(m4.values()) and any(m4[mo] != m1[(0, mo)] for mo in m4)  # the test is not vacuous
+
+
 def test_intervals():
     s = np.array([0, 1, 1, 0, 0, 0, 0, 1, 0, 0], bool)    # T = 12 with W = 3
     assert intervals(s, 3) == [(1, 4), (7, 9)]
@@ -117,6 +135,7 @@ if __name__ == "__main__":
     for seed in range(5):
         test_fpgrowth(seed)
         test_msapriori(seed)
+        test_monthly_and_calendar(seed)
         for W in (1, 7, 15):
             test_customers(seed, W)
             for rule in ("count", "rate"):

@@ -1,19 +1,20 @@
 cjtype: 140,941 baskets, 2,219 items, 365 days
-  W=7: {'candidates': 25129, 'pruned_subset': 2718, 'pruned_interval': 21, 'counted': 23712, 'dense': 459, 'seconds': 3.05}
-  W=30: {'candidates': 6444, 'pruned_subset': 452, 'pruned_interval': 0, 'counted': 6773, 'dense': 236, 'seconds': 1.36}
-  W=90: {'candidates': 1120, 'pruned_subset': 262, 'pruned_interval': 1, 'counted': 1300, 'dense': 188, 'seconds': 0.43}
+  W=7: {'candidates': 25129, 'pruned_subset': 2718, 'pruned_interval': 21, 'counted': 23712, 'dense': 459, 'seconds': 5.12}
+  W=30: {'candidates': 6444, 'pruned_subset': 452, 'pruned_interval': 0, 'counted': 6773, 'dense': 236, 'seconds': 2.11}
+  W=90: {'candidates': 1120, 'pruned_subset': 262, 'pruned_interval': 1, 'counted': 1300, 'dense': 188, 'seconds': 0.62}
 ── q1
  W  dense  in_m0  hidden  hidden_ratio  shuffled_dense  shuffled_hidden  beyond_chance
  7    199     28     171      0.859296       84.666667        56.666667       0.668616
 30     61     28      33      0.540984       42.000000        14.000000       0.575758
 90     46     28      18      0.391304       34.000000         6.000000       0.666667
 ── methods
-method  itemsets  hidden_found            time  hidden_share
-    M0        28             0            none      0.000000
-    M1        56            28           month      0.848485
-    M2        61            33        interval      1.000000
-    M3       468            29            none      0.878788
-    M4         0             0 n/a (< 2 years)      0.000000
+ method  itemsets  hidden_found            time  hidden_share
+     M0        28             0            none      0.000000
+     M1        56            28           month      0.848485
+     M2        61            33        interval      1.000000
+     M3       468            29            none      0.878788
+     M4         0             0 n/a (< 2 years)      0.000000
+Only M2         1             1        interval      0.030303
 ── q2
             event     base  tied  tied_share  shuffled_tied  shuffled_share  enrichment
         Christmas 0.021918     6    0.181818       1.000000        0.071429    2.545455
@@ -31,13 +32,13 @@ Mother's Day (US) 0.021918     1    0.030303       0.333333        0.023810    1
          no event      NaN     7    0.212121       6.666667        0.476190    0.445455
 ── return
 Empty DataFrame
-Columns: [event, tied, both_years, share]
+Columns: [event, years, tied, both_years, share]
 Index: []
 ── q3
  W  hidden  intervals_per_pattern   mean_len  median_len  at_most_one_event  tied_share  cross_month  missed_by_m1  seconds  counted  pruned_interval  pruned_subset
- 7     171               3.596491  13.117073        10.0           0.908943    0.742690     0.362602      0.836257     3.05    23712               21           2718
-30      33               1.666667  68.090909        55.0           0.272727    0.787879     0.963636      0.151515     1.36     6773                0            452
-90      18               1.166667 138.809524       125.0           0.000000    0.666667     1.000000      0.000000     0.43     1300                1            262
+ 7     171               3.596491  13.117073        10.0           0.908943    0.742690     0.362602      0.836257     5.12    23712               21           2718
+30      33               1.666667  68.090909        55.0           0.272727    0.787879     0.963636      0.151515     2.11     6773                0            452
+90      18               1.166667 138.809524       125.0           0.000000    0.666667     1.000000      0.000000     0.62     1300                1            262
 ── rules
                 rule  dense  threshold  busiest_share
        count (paper)     63        NaN       0.205619

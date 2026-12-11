@@ -1,21 +1,22 @@
-/Users/harry/work/report-material/data-mining/dm-final/analysis/run_experiments.py:333: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+/Users/harry/work/report-material/data-mining/dm-final/analysis/run_experiments.py:328: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
   sel = hid["pattern"].str.contains(rx, case=False, regex=True)
 retail: 36,597 baskets, 4,619 items, 739 days
-  W=7: {'candidates': 299341, 'pruned_subset': 11398, 'pruned_interval': 2536, 'counted': 289312, 'dense': 5516, 'seconds': 9.25}
-  W=30: {'candidates': 228161, 'pruned_subset': 2915, 'pruned_interval': 486, 'counted': 228603, 'dense': 3227, 'seconds': 7.33}
-  W=90: {'candidates': 19598, 'pruned_subset': 430, 'pruned_interval': 56, 'counted': 21587, 'dense': 1446, 'seconds': 1.11}
+  W=7: {'candidates': 299341, 'pruned_subset': 11398, 'pruned_interval': 2536, 'counted': 289312, 'dense': 5516, 'seconds': 16.8}
+  W=30: {'candidates': 228161, 'pruned_subset': 2915, 'pruned_interval': 486, 'counted': 228603, 'dense': 3227, 'seconds': 12.01}
+  W=90: {'candidates': 19598, 'pruned_subset': 430, 'pruned_interval': 56, 'counted': 21587, 'dense': 1446, 'seconds': 1.8}
 ── q1
  W  dense  in_m0  hidden  hidden_ratio  shuffled_dense  shuffled_hidden  beyond_chance
  7   3903     31    3872      0.992057      551.666667       520.666667       0.865530
 30   1932     31    1901      0.983954      229.666667       198.666667       0.895494
 90    594     31     563      0.947811       65.000000        34.000000       0.939609
 ── methods
-method  itemsets  hidden_found              time  hidden_share
-    M0        31             0              none      0.000000
-    M1      1321          1210             month      0.636507
-    M2      1932          1901          interval      1.000000
-    M3      1082           618              none      0.325092
-    M4       184           153 month, every year      0.080484
+ method  itemsets  hidden_found              time  hidden_share
+     M0        31             0              none      0.000000
+     M1      1321          1210             month      0.636507
+     M2      1932          1901          interval      1.000000
+     M3      1082           618              none      0.325092
+     M4       184           153 month, every year      0.080484
+Only M2       568           568          interval      0.298790
 ── q2
             event     base  tied  tied_share  shuffled_tied  shuffled_share  enrichment
         Christmas 0.096076   168    0.088375      40.000000        0.201342    0.438927
@@ -35,9 +36,9 @@ Mother's Day (UK) 2010/2011    80           5 0.062500
   Valentine's Day 2010/2011   301          33 0.109635
 ── q3
  W  hidden  intervals_per_pattern   mean_len  median_len  at_most_one_event  tied_share  cross_month  missed_by_m1  seconds  counted  pruned_interval  pruned_subset
- 7    3872               2.046229  12.574782        10.0           0.956456    0.652376     0.296731      0.713585     9.25   289312             2536          11398
-30    1901               1.410836  63.522371        51.0           0.599925    0.643872     0.993661      0.363493     7.33   228603              486           2915
-90     563               1.186501 158.489521       142.0           0.244012    0.637655     1.000000      0.003552     1.11    21587               56            430
+ 7    3872               2.046229  12.574782        10.0           0.956456    0.652376     0.296731      0.713585    16.80   289312             2536          11398
+30    1901               1.410836  63.522371        51.0           0.599925    0.643872     0.993661      0.363493    12.01   228603              486           2915
+90     563               1.186501 158.489521       142.0           0.244012    0.637655     1.000000      0.003552     1.80    21587               56            430
 ── rules
                 rule  dense  threshold  busiest_share
        count (paper)   3475        NaN       0.467496

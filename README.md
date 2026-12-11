@@ -13,7 +13,13 @@ Data Mining 期末專題：在零售交易中挖「只在某段時間密集」�
 ```sh
 python analysis/convert_datasets.py completejourney   # 另會產生商品類型層級 cjtype
 python analysis/convert_datasets.py bakery
-python analysis/test_mining.py                        # 與論文例子、暴力法比對
+# 測試五種方法，與論文例子、暴力法比對：
+#   M0 全期 FP-Growth
+#   M1 每月 FP-Growth（按月切分）
+#   M2 Apriori-window 滑動視窗（計數門檻、比率門檻、顧客數條件）
+#   M3 MSApriori，每個商品各自的 min_sup
+#   M4 日曆規則（M1 中每年同月都頻繁的）
+python analysis/test_mining.py
 python analysis/run_experiments.py retail             # 也可換成 cjtype、bakery
 ```
 

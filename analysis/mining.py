@@ -77,6 +77,31 @@ def fpgrowth(baskets, min_count: int, max_len: int | None = None) -> dict[tuple,
     return out
 
 
+def monthly(baskets, month, rho: float, max_len: int | None = None) -> dict:
+    """M1: FP-Growth inside each calendar month, min_sup = rho of that month's baskets.
+
+    month: one (year, month) label per basket. Returns label -> set of frequent itemsets.
+    """
+    by = defaultdict(list)
+    for b, m in zip(baskets, month):
+        by[m].append(b)
+    return {m: set(fpgrowth(bs, ceil(rho * len(bs)), max_len)) for m, bs in sorted(by.items())}
+
+
+def calendar_patterns(m1: dict, full_months) -> dict[int, set]:
+    """M4: itemsets frequent in the same month of every year, for months with data in >= 2 years.
+
+    m1: (year, month) -> frequent itemsets (from monthly); full_months: the (year, month) labels
+    whose whole month lies inside the data. Returns month of year -> itemsets on pattern <*, month>.
+    """
+    out = {}
+    for mo in range(1, 13):
+        years = [m for m in full_months if m[1] == mo]
+        if len(years) >= 2:
+            out[mo] = set.intersection(*(m1[m] for m in years))
+    return out
+
+
 # ───────────────────────── Apriori-window ─────────────────────────
 
 def window_sums(x: np.ndarray, W: int) -> np.ndarray:

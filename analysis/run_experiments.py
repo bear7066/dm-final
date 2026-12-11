@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 from datasets import customers, load
-from mining import apriori_window, covered, fpgrowth, msapriori, window_sums
+from mining import apriori_window, calendar_patterns, covered, fpgrowth, monthly, msapriori, window_sums
 
 OUT = Path(__file__).parent / "out"
 
@@ -109,20 +109,12 @@ def analyse(name: str):
 
     # ── M0, M1, M3, M4 ──
     m0 = fpgrowth(data.baskets, ceil(cfg["rho"] * N), cfg["max_len"])
-    month_of = pd.PeriodIndex([data.date(d) for d in data.day], freq="M")
-    m1, full_months = {}, set()
-    for m in sorted(set(month_of)):
-        idx = np.flatnonzero(month_of == m)
-        m1[m] = set(fpgrowth([data.baskets[i] for i in idx], ceil(cfg["rho"] * len(idx)), cfg["max_len"]))
-        first, last = m.start_time, m.end_time.normalize()
-        if first >= data.day0 and last <= data.date(T - 1):
-            full_months.add(m)
+    periods = pd.PeriodIndex([data.date(d) for d in data.day], freq="M")
+    m1 = monthly(data.baskets, list(zip(periods.year, periods.month)), cfg["rho"], cfg["max_len"])
+    full_months = {(p.year, p.month) for p in set(periods)
+                   if p.start_time >= data.day0 and p.end_time.normalize() <= data.date(T - 1)}
     m3, _ = msapriori(tids, N, cfg["beta"], cfg["ls"], cfg["max_len"])
-    m4 = {}   # month of year -> patterns frequent in that month of every full year (>= 2 years)
-    for mo in range(1, 13):
-        ms = [m for m in full_months if m.month == mo]
-        if len(ms) >= 2:
-            m4[mo] = set.intersection(*(m1[m] for m in ms))
+    m4 = calendar_patterns(m1, full_months)   # month of year -> patterns frequent there in every full year
     m1_all = set().union(*m1.values())
     m4_all = set().union(*m4.values()) if m4 else set()
 
@@ -159,6 +151,9 @@ def analyse(name: str):
         dict(method="M4", itemsets=len(multi(m4_all)), hidden_found=len(set(hidden0) & m4_all),
              time="month, every year" if m4 else "n/a (< 2 years)"),
     ]
+    # Hidden patterns no other method returns (M0 returns none by definition; M4 is a subset of M1).
+    only_m2 = set(hidden0) - m1_all - set(m3) - m4_all
+    methods.append(dict(method="Only M2", itemsets=len(only_m2), hidden_found=len(only_m2), time="interval"))
     for r in methods:
         r["hidden_share"] = r["hidden_found"] / max(len(hidden0), 1)
     pd.DataFrame(methods).to_csv(out / "methods.csv", index=False)
