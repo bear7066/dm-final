@@ -21,6 +21,7 @@ python analysis/convert_datasets.py bakery
 #   M4 日曆規則（M1 中每年同月都頻繁的）
 python analysis/test_mining.py
 python analysis/run_experiments.py retail             # 也可換成 cjtype、bakery
+python analysis/figure_data.py                        # 報告三張示意圖用的真實例子（需先跑 retail）
 ```
 
 Online Retail II 第一次使用時需要 `data/transactions.csv`、`data/items_retail.csv`、`data/customers_retail.csv`（由 `online_retail_II.xlsx` 產生）。結果寫在 `analysis/out/<dataset>/`。
