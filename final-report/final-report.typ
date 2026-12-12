@@ -196,8 +196,6 @@
         [$rho$ (M0, M1, M2)], [2%], [Minimum support: share of the transactions in scope],
         [$W$ (M2)], [7, 30, 90 days], [Sliding-window length; main results use 30],
         [Rules #rd[1]–#rd[3] (M2)], [#rd[1] #sym.gt.eq $rho dot n_l$ itemsets \ #rd[2] #sym.gt.eq $sigma_min = 10$ itemsets \ #rd[3] #sym.gt.eq $kappa = 5$ customers], [All counted with $X$ in the window; $n_l$ = transactions in it],
-        [Lead-up (Q2)], [30 / 7 / 7 / 14 days], [Days before an event that count as its window (Online Retail II / Complete Journey / Bread Basket / H&M)],
-        [Event tie (Q2)], [lift #sym.gt.eq 2], [Share of a pattern's dense days in the event's windows, over the event's share of all days],
         table.hline(stroke: hl))
     ],
     [
@@ -396,7 +394,7 @@
     ],
     [
       #heading2(size: 11.5pt)[H&M: seasons return, and a lockdown]
-      - Shorts + vest top / swimwear: dense Apr--Aug in both years. Return: Easter #pct(at(hret, "event", "Easter").share), Midsummer #pct(at(hret, "event", "Midsummer").share) (gifts: 4--18%)
+      - Shorts + vest top / T-shirt: dense from spring to August in both years. Return: Easter #pct(at(hret, "event", "Easter").share), Midsummer #pct(at(hret, "event", "Midsummer").share) (gifts: 4--18%)
       - So M4 recovers #pct(hm4.hidden_share) here vs. #pct(at(methods, "method", "M4").hidden_share) for gifts
       - Dress + T-shirt + trousers and underwear were dense only in #rd[Mar--May 2020]. That was the lockdown, not a calendar event.
     ])
@@ -419,6 +417,7 @@
     ],
     [
       #heading2[Reading]
+      - Event window: the 30 days before the event. A pattern is tied to it when lift #sym.gt.eq 2: its share of dense days in the window over the window's share of all days.
       - $R_"event"$ averages #pct(R.hidden_r_event_mean) of dense days in event windows. The baseline is #pct(R.any_event_base). Overall, patterns are #rd[not tied] to event windows.
       - Halloween (#x1(at(q2, "event", "Halloween").enrichment)) and Father's Day (#x1(at(q2, "event", "Father's Day").enrichment)) are enriched, Christmas is #rd[under]-enriched (#x1(at(q2, "event", "Christmas").enrichment)).
       - The "Halloween" patterns are Christmas stock (next slide). The "Father's Day" ones are lunch bags, bunting and summer party goods.
@@ -490,7 +489,7 @@
       #v(2pt)
       #month-chart(monthly)
       #v(6pt)
-      The #rd[Jun--Sep 2011] peak had 489 patterns. 371 had no event. 9 of the top 10 items are lunch bags, so it is likely *back to school*, which we didn't list. Hot water bottles follow from August, probably the weather.
+      462 patterns first became dense in #rd[Jun--Sep 2011]. 369 had no event. 9 of the top 10 items are lunch bags, so it is likely *back to school*, which we didn't list. Hot water bottles follow from August, probably the weather.
     ])
   #v(1fr)
 ]
