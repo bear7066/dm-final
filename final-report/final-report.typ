@@ -135,7 +135,7 @@
       align(left)[Black Friday, Christmas, Valentine's, Easter, Midsummer],
   )
   #v(14pt)
-  All four datasets use the same cleaning: one transaction per receipt (H&M: per customer and day), each item counted once per transaction, returns and non-product lines dropped.
+  For all four datasets, we used one transaction per receipt (per customer and day for H&M). We counted each item once per transaction and dropped returns and non-product lines.
   #v(1fr)
 ]
 
@@ -180,12 +180,12 @@
   #grid(columns: (250pt, 1fr), column-gutter: 16pt,
     [], grid(columns: (1fr,) * 12, align: center, ..("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec").map(m => text(size: 10pt, fill: theme.text)[#m])))
   #v(14pt)
-  #text(size: 13.5pt)[Only M2 returns an #text(fill: theme.accent, weight: "bold")[interval]. M1 and M4 return a month, M0 and M3 no time at all.]
+  #text(size: 13.5pt)[Only M2 returns an #text(fill: theme.accent, weight: "bold")[interval]. M1 and M4 return a month. M0 and M3 give no timing.]
   #v(1fr)
 ]
 
 // Values from CONFIG in analysis/run_experiments.py (retail, cjtype, hmtype; bakery differs as noted).
-#survey-slide([Configurations of all exps], size: 12pt)[
+#survey-slide([Settings for all experiments], size: 12pt)[
   #v(1fr)
   #grid(columns: (1.45fr, 1fr), column-gutter: 22pt,
     [
@@ -204,11 +204,11 @@
     [
       #heading2[Dense window (M2)]
       #v(2pt)
-      $[l, l + W)$ is dense for $X$ when rules #rd[1]–#rd[3] all hold. All three hold for every subset of $X$ #sym.arrow the paper's pruning stays *exact*.
+      $[l, l + W)$ is dense for $X$ when rules #rd[1]–#rd[3] all hold. They also hold for every subset of $X$, so the paper's pruning is still *exact*.
       #v(8pt)
       #heading2[Checks]
       - Paper example ($W = 10$, $sigma = 3$): dense interval $[0, 13]$ #sym.checkmark
-      - M0--M4 = brute force on random data #sym.checkmark
+      - M0--M4 match brute force on random data #sym.checkmark
       #v(6pt)
       #heading2[Cost (Online Retail II)]
       #rtable(columns: (auto, auto, auto, auto), size: 12pt,
@@ -227,18 +227,18 @@
   #grid(columns: (0.6fr, 1fr), column-gutter: 26pt, align: horizon,
     fig("rule", width: 100%),
     [
-      #heading2[Count follows traffic #sym.arrow rule #rd[1]]
+      #heading2[Counts rise on busy days #sym.arrow rule #rd[1]]
       #v(3pt)
-      November has #rd[2.6×] the itemsets of January, so a constant $sigma$ calls an item dense only because more people shop.
+      November has #rd[2.6×] as many itemsets as January. A fixed $sigma$ calls an item dense just because more people shop.
       #v(3pt)
       Dense days in the busiest 20% of days: count $sigma$ (paper) #rd(pct(rc.busiest_share)), local support (ours) #pct(rl.busiest_share). Unbiased would be 20%.
     ])
   #v(1fr)
-  #heading2[One buyer is not a trend #sym.arrow rule #rd[3]]
+  #heading2[One buyer can drive a pattern #sym.arrow rule #rd[3]]
   #v(3pt)
   #align(center, fig("kappa", width: 68%))
   #v(3pt)
-  Without rule 3: #rd(n(R.no_kappa.hidden)) hidden patterns at $W = 30$, and in #rd(pct(R.no_kappa.one_customer_majority)) of them one customer bought most of the itemsets in the dense interval. With $kappa = 5$: #n(hid30) and #pct(R.concentration.share_patterns_one_customer_majority).
+  Without rule 3, we found #rd(n(R.no_kappa.hidden)) hidden patterns at $W = 30$. In #rd(pct(R.no_kappa.one_customer_majority)) of them, one customer bought most of the itemsets in the dense interval. With $kappa = 5$, we got #n(hid30) patterns and #pct(R.concentration.share_patterns_one_customer_majority) with a majority buyer.
   #v(1fr)
 ]
 
@@ -256,7 +256,7 @@
   place(left + top, dx: 28pt, dy: 40pt, box(width: 72pt, align(center, text(size: 19pt, weight: "bold", fill: theme.accent)[#n(hid30)])))
   place(left + top, dx: 122pt, dy: 6pt, box(width: 100% - 122pt, text(size: 11pt)[
     Every itemset of M0 is also dense in M2. \ \
-    Not product lifecycle: only #rd(pct(R.frequent_within_lifetime, d: 1)) of the hidden ones are frequent while all their items are on sale.]))
+    Product lifetimes explain little. Only #rd(pct(R.frequent_within_lifetime, d: 1)) of the hidden ones are frequent while all their items are on sale.]))
 })
 
 // Q2 (proposal: expected Q2): the event's lead-up window against what each method returns, Aug - Dec 2011.
@@ -335,7 +335,7 @@
   #v(1fr)
   #align(center, fig("shuffle", width: 80%))
   #v(1fr)
-  #soft[Global mining finds #n(R.m0) itemsets; #rd[#str(int(calc.round(hid30 / R.m0)))×] as many are dense for a while. Example: #emph[#cv.pattern] is in #rd[#pct(cv.global_support, d: 1)] of two years' itemsets but #rd[#pct(cv.peak_support, d: 1)] in #cv.longest (#cv.customers_dense shops, before Valentine's Day); not dense in 2010, so M4 misses it too.]
+  #soft[Global mining finds #n(R.m0) itemsets. We found #rd[#str(int(calc.round(hid30 / R.m0)))×] as many that were dense for a while. Take #emph[#cv.pattern]. It's in #rd[#pct(cv.global_support, d: 1)] of itemsets over two years and reaches #rd[#pct(cv.peak_support, d: 1)] in #cv.longest (#cv.customers_dense shops, before Valentine's Day). It wasn't dense in 2010, so M4 misses it too.]
 ]
 
 #let mrow(m, what) = { let r = at(methods, "method", m); ([*#m* #what], n(r.itemsets), [#n(r.hidden_found) (#pct(r.hidden_share))], r.time) }
@@ -352,7 +352,7 @@
   #v(1fr)
   #grid(columns: (1fr, 1fr, 1fr), column-gutter: 22pt,
     [*M1* finds most, but only says "this month", and misses short bursts (Q3).],
-    [*M3* fixes rare items, not rare times: #pct(at(methods, "method", "M3").hidden_share), and no interval.],
+    [*M3* handles rare items. It recovers #pct(at(methods, "method", "M3").hidden_share) and gives no interval.],
     [*M4* needs the pattern in the same month of both years: #pct(at(methods, "method", "M4").hidden_share). Most patterns do not repeat.])
   #v(1fr)
 ]
@@ -372,12 +372,12 @@
     ],
     [
       #heading2[Reading]
-      - $R_"event"$: dense days in any event window #pct(R.hidden_r_event_mean) vs. base #pct(R.any_event_base). As a whole, #rd[not tied] to event windows.
+      - $R_"event"$ averages #pct(R.hidden_r_event_mean) of dense days in event windows. The baseline is #pct(R.any_event_base). Overall, patterns are #rd[not tied] to event windows.
       - Halloween (#x1(at(q2, "event", "Halloween").enrichment)) and Father's Day (#x1(at(q2, "event", "Father's Day").enrichment)) are enriched, Christmas is #rd[under]-enriched (#x1(at(q2, "event", "Christmas").enrichment)).
-      - Why: the "Halloween" patterns are Christmas stock (next slide); the "Father's Day" ones are lunch bags, bunting and summer party goods.
+      - The "Halloween" patterns are Christmas stock (next slide). The "Father's Day" ones are lunch bags, bunting and summer party goods.
     ])
   #v(1fr)
-  #text(size: 11.5pt, weight: "bold", fill: theme.primary-dark)[#icon("christmas_tree", h: 14pt) #ex.pattern, 2011: expected the lead-up, found three months earlier]
+  #text(size: 11.5pt, weight: "bold", fill: theme.primary-dark)[#icon("christmas_tree", h: 14pt) #ex.pattern, 2011. We expected the lead-up. It was three months earlier.]
   #v(3pt)
   #q2-result
   #v(1fr)
@@ -388,10 +388,10 @@
   #align(center, fig("leadtime", width: 88%))
   #v(1fr)
   #grid(columns: (1fr, 1fr), column-gutter: 26pt,
-    [#rd[Christmas items]: 88% of dense days in Sep--Nov, 9% in December. A 30-day lead-up window catches almost none.],
+    [#rd[Christmas items] had 88% of their dense days in Sep--Nov and 9% in December. A 30-day lead-up window catches almost none.],
     [#text(fill: theme.primary, weight: "bold")[Heart / love items]: peak in January, one month before Valentine's Day.])
   #v(6pt)
-  #soft[*Insight:* for a wholesaler the "event" is 1--3 months before the calendar date, and differs per event. M2 finds the real lead time; fixed event windows do not.]
+  #soft[*For a wholesaler,* the "event" comes 1--3 months before the calendar date. The lead time varies by event. M2 finds that lead time. Fixed event windows miss it.]
   #v(1fr)
 ]
 
@@ -424,7 +424,7 @@
   )
 }
 
-#survey-slide([Q2: return, and "something else"], size: 14.5pt)[
+#survey-slide([Q2: repeat patterns and other peaks], size: 14.5pt)[
   #v(1fr)
   #grid(columns: (1fr, 1.25fr), column-gutter: 24pt,
     [
@@ -434,7 +434,7 @@
         ([Event], [Tied], [Both years]),
         ..ev-order.slice(0, 6).map(e => { let r = at(ret, "event", e); (e, n(r.tied), [#n(r.both_years) (#pct(r.share))]) }).flatten())
       #v(4pt)
-      Most dense patterns are #rd[one-off]: next year the shop sells a new range.
+      Most dense patterns are #rd[one-off]. The shop sells a new range the next year.
     ],
     [
       #heading2[Hidden patterns dense in each month]
@@ -443,7 +443,7 @@
       #v(2pt)
       #month-chart(monthly)
       #v(6pt)
-      Peak in #rd[Jun--Sep 2011]: 489 patterns, 371 with no event. 9 of the top 10 items are lunch bags #sym.arrow likely *back to school*, an event we did not list. Hot water bottles follow from August: the weather.
+      The #rd[Jun--Sep 2011] peak had 489 patterns. 371 had no event. 9 of the top 10 items are lunch bags, so it is likely *back to school*, which we didn't list. Hot water bottles follow from August, probably the weather.
     ])
   #v(1fr)
 ]
@@ -487,14 +487,14 @@
       #q3-result
     ],
     [
-      - *$W = 7$, promotions:* short bursts; plan a week's stock or ad
-      - *$W = 30$, events:* about 2 months; what to stock before an event
-      - *$W = 90$, seasons:* about 5 months; M1 already finds them
+      - For promotions, *$W = 7$* catches short bursts. Plan a week's stock or ad.
+      - *$W = 30$* gives about 2 months and helps plan what to stock before an event.
+      - *$W = 90$* gives about 5 months for seasons. M1 already finds them.
     ])
   #v(1fr)
   #grid(columns: (1.35fr, 1fr), column-gutter: 22pt, align: horizon,
     fig("boundary", width: 100%),
-    [#heading2[Why M1 misses the short ones] \ A fixed month grid splits a burst: #pct(q3W(7).cross_month) of the $W = 7$ intervals cross a month boundary, and each half is below $rho$.])
+    [#heading2[Why M1 misses the short ones] \ Calendar months can split a burst. #pct(q3W(7).cross_month) of the $W = 7$ intervals cross a month boundary. Each half is below $rho$.])
   #v(1fr)
 ]
 
@@ -511,7 +511,7 @@
 #let bc = out("bakery", "cases")
 #let hret = out("hmtype", "return")
 #let hm4 = at(out("hmtype", "methods"), "method", "M4")
-#survey-slide([Do the findings carry over?], size: 12.5pt)[
+#survey-slide([Results on the other datasets], size: 12.5pt)[
   #align(center, rtable(columns: (auto, auto, auto, auto, auto, auto, auto), size: 13.5pt,
     ([Dataset], [$W$], [Hidden], [Beyond chance], [Top rise], [M1 recovers], [M3 recovers]),
     [Online Retail II], [30], ..other("retail"),
@@ -521,7 +521,7 @@
   #v(1fr)
   #grid(columns: (1fr, 1fr, 1.15fr), column-gutter: 20pt,
     [
-      #heading2(size: 11.5pt)[Complete Journey: weak but readable]
+      #heading2(size: 11.5pt)[Complete Journey: weak but visible peaks]
       - Hamburger + hot dog buns: #cjc.at(1).longest, Memorial Day to July 4 (BBQ season)
       - Milk + sugar, milk + cream cheese: Oct--Dec (holiday baking)
       - Groceries are steady: rise ≤ 2.2
@@ -536,10 +536,10 @@
       #heading2(size: 11.5pt)[H&M: seasons return, and a lockdown]
       - Shorts + vest top / swimwear: dense Apr--Aug in both years. Return: Easter #pct(at(hret, "event", "Easter").share), Midsummer #pct(at(hret, "event", "Midsummer").share) (gifts: 4--18%)
       - So M4 recovers #pct(hm4.hidden_share) here vs. #pct(at(methods, "method", "M4").hidden_share) for gifts
-      - Dress + T-shirt + trousers, underwear: dense #rd[Mar--May 2020] only: lockdown, the "something else" of Q2
+      - Dress + T-shirt + trousers and underwear were dense only in #rd[Mar--May 2020]. Lockdown was Q2's "something else".
     ])
   #v(1fr)
-  #soft[Local density is a #rd[gift and seasonal-goods] effect (gifts, summer clothes). Daily needs are rarely local, and M1 / M3 already find most of it.]
+  #soft[We mostly saw local density in #rd[gift and seasonal-goods] patterns (gifts, summer clothes). It's rare for daily needs. M1 and M3 already find most of those cases.]
 ]
 
 // ───────────────────────── Conclusion ─────────────────────────
