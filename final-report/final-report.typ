@@ -92,6 +92,27 @@
       text(size: 11pt, fill: theme.primary, underline[Repo: github.com/bear7066/dm-final]))],
 )
 
+// ───────────────────────── Contents ─────────────────────────
+
+// Compact Contents as in final-proposal; entries link to section-mark(key) and show its page.
+#let toc-items = (
+  chapter-entry("objective", [Goals]),
+  chapter-entry("setup", [Exp Setups]),
+  chapter-entry("analysis", [Analysis]),
+  chapter-entry("conclusions", [Conclusions]),
+  chapter-entry("distribution", [Distributions]),
+)
+#survey-slide([#contents-mark;Contents])[
+  #v(1fr)
+  #for item in toc-items {
+    set text(size: 20pt)
+    grid(columns: (auto, 1fr, auto), column-gutter: 10pt, align: bottom,
+      item.at(0), box(width: 100%)[#repeat[ . ]], item.at(1))
+    v(14pt)
+  }
+  #v(1fr)
+]
+
 // ───────────────────────── Goals ─────────────────────────
 
 // Same slide as final-proposal page 4, with the four datasets in the last lines.
@@ -121,7 +142,7 @@
 #let CJ = summary("cjtype")
 #let B = summary("bakery")
 #let HM = summary("hmtype")
-#survey-slide([Datasets], size: 14pt)[
+#survey-slide([#section-mark("setup")Datasets], size: 14pt)[
   #v(1fr)
   #rtable(columns: (auto, 1.1fr, auto, auto, auto, 2.3fr), left-cols: 3, size: 13pt,
     ([Dataset], [Shop], [Period], [Itemsets], [Items], align(left)[Event]),
@@ -319,7 +340,7 @@
 // ───────────────────────── Q1 ─────────────────────────
 
 #let cv = cases.at(5)
-#survey-slide([#text(fill: theme.accent)[Q1] Hidden], size: 14.5pt)[
+#survey-slide([#section-mark("analysis")#text(fill: theme.accent)[Q1] Hidden], size: 14.5pt)[
   #grid(columns: (1.45fr, 1fr), column-gutter: 24pt,
     rtable(columns: (auto, auto, auto, auto, auto, auto), size: 12.5pt,
       ([$W$], [Dense (M2)], [Also in M0], [Hidden], [Shuffled hidden], [Beyond chance]),
@@ -546,7 +567,7 @@
 
 // ───────────────────────── Conclusion ─────────────────────────
 
-#survey-slide([Conclusions], size: 17pt)[
+#survey-slide([#section-mark("conclusions")Conclusions], size: 17pt)[
   #v(1fr)
   #set list(spacing: 1.05em)
   - M0 found #n(R.m0) itemsets, and our sliding window found #rd[#n(hid30)] more that were frequent only for a while.
@@ -555,6 +576,26 @@
   - $W = 7$ days caught bursts, a month-long window caught events, and $W = 90$ days caught seasons.
   - We measured support within each window, required at least 5 distinct customers, and used shuffled dates to check for chance.
   - Local density was clearest in gifts and seasonal goods and much weaker in the grocery and bakery data.
+  #v(1fr)
+]
+
+// ───────────────────────── Distributions ─────────────────────────
+
+// Work distribution, from the team. Names in Chinese (Songti TC).
+#let who(body) = text(font: "Songti TC", body)
+#survey-slide([#section-mark("distribution")Distributions], size: 15pt)[
+  #v(1fr)
+  #table(columns: (1fr, auto), inset: (x: 8pt, y: 7pt), align: left,
+    stroke: (x, y) => (left: if x > 0 { thin }, top: if y > 1 { 0.5pt + luma(215) }),
+    table.hline(stroke: hl), table.header(text(weight: "bold")[Work], text(weight: "bold")[Member]), table.hline(stroke: hl),
+    [Report], who[翁豪蔚、學長、孫翊維],
+    [Analysis and slide edits: pages 6, 7, 8], who[陳浚緯],
+    [Analysis and slide edits: page 9, conclusions, extra insight], who[楊承恩],
+    [Analysis and slide edits: pages 10, 11, 12], who[鄭光希],
+    [Analysis and slide edits: page 13], who[黃思璇],
+    [Dataset collection], who[翁豪蔚、黃思璇、學長],
+    [Define M0–M4, run experiments, team coordination, slide creation], who[王冠智],
+    table.hline(stroke: hl))
   #v(1fr)
 ]
 
