@@ -9,6 +9,7 @@ Usage:
     python analysis/convert_datasets.py bakery            # raw file in data/raw/bakery/
     python analysis/convert_datasets.py hm [--customers N]  # raw files in data/raw/hm/
     python analysis/convert_datasets.py hm-items          # once articles.csv is there: names + type level "hmtype"
+    python analysis/convert_datasets.py sandwich          # raw files in data/raw/sandwich/
 
 Outputs: data/transactions_<name>.csv, data/items_<name>.csv, data/customers_<name>.csv (not bakery)
 
@@ -17,6 +18,8 @@ Sources:
                      (transactions.rds, products.rda)
     bakery           The Bread Basket, https://www.kaggle.com/datasets/akashdeepkuila/bakery
                      (bakery_sales_revised.csv; Bakery.csv swaps day and month when the day is <= 12)
+    sandwich         Sandwich Analytics, https://data.mendeley.com/datasets/9hntk3wbwc/1
+                     (E1_Receipts.csv, E3_Item_on_Receipt.csv, E4_Menu_Items.csv; download in a browser)
     hm               H&M Personalized Fashion Recommendations,
                      https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data
                      (transactions_train.csv, articles.csv; needs a Kaggle login and accepting the rules)
@@ -153,13 +156,52 @@ def hm_items() -> None:
     pd.read_csv(DATA / "customers_hm.csv", dtype=str).to_csv(DATA / "customers_hmtype.csv", index=False)
 
 
+SANDWICH_STORES = (1, 2, 4)     # the stores open for the whole period, 2003-01 .. 2013-05
+
+
+def sandwich() -> None:
+    """Sandwich Analytics: receipts of a US sandwich chain, 2003-2013 (25 stores; 3 used).
+
+    Kept: purchases (Return = False) of the stores open since January 2003. Dropped: the COUPONS
+    category (not products). About half of the item numbers, including the best sellers, are
+    missing from the published menu file; they are kept and named by their number.
+    Receipt ids in the item file are cut at 26 characters, which only affects two-digit stores,
+    so the three stores used here join exactly. No customer ids.
+    """
+    src = RAW / "sandwich"
+    r = pd.read_csv(src / "E1_Receipts.csv", usecols=["Receipt_ID", "Store_Num", "Date", "Start_Time", "Return"],
+                    dtype={"Receipt_ID": str, "Return": str, "Start_Time": str})
+    n_all = len(r)
+    r = r[r["Store_Num"].isin(SANDWICH_STORES) & (r["Return"] == "False")]
+    r["InvoiceDate"] = pd.to_datetime(r["Date"] + " " + r["Start_Time"].fillna("00:00:00"), errors="coerce")
+    r = r.dropna(subset=["InvoiceDate"])
+    print(f"sandwich: {n_all:,} receipts -> {len(r):,} purchases in stores {SANDWICH_STORES}")
+    it = pd.read_csv(src / "E3_Item_on_Receipt.csv", usecols=["Receipt_ID", "Inv_Num"],
+                     dtype={"Receipt_ID": str, "Inv_Num": str})
+    it = it.merge(r[["Receipt_ID", "InvoiceDate"]], on="Receipt_ID")
+    menu = pd.read_csv(src / "E4_Menu_Items.csv", dtype={"Inv_Num": str})
+    coupons = set(menu.loc[menu["Cat_Description"] == "COUPONS", "Inv_Num"])
+    n_rows = len(it)
+    it = it[~it["Inv_Num"].isin(coupons)]
+    print(f"sandwich: {n_rows - len(it):,} coupon rows dropped; "
+          f"{it['Receipt_ID'].nunique():,} of {len(r):,} receipts have items")
+    tx = it.rename(columns={"Receipt_ID": "Invoice", "Inv_Num": "StockCode"})
+    codes = pd.Series(tx["StockCode"].unique(), name="StockCode")
+    items = codes.to_frame().merge(menu.rename(columns={"Inv_Num": "StockCode"}), on="StockCode", how="left")
+    named = items["Item_Description"].notna()
+    items["Description"] = (items["Item_Description"] + " (" + items["Sub_Cat_Description"].fillna("") + ")").where(
+        named, "item " + items["StockCode"])
+    print(f"sandwich: {int((~named).sum())} of {len(items)} items have no name in the menu file")
+    save("sandwich", tx, items[["StockCode", "Description"]])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("dataset", choices=["completejourney", "bakery", "hm", "hm-items"])
+    ap.add_argument("dataset", choices=["completejourney", "bakery", "hm", "hm-items", "sandwich"])
     ap.add_argument("--customers", type=int, help="hm only: keep a random sample of this many customers")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
-    {"completejourney": completejourney, "bakery": bakery, "hm-items": hm_items}.get(
+    {"completejourney": completejourney, "bakery": bakery, "hm-items": hm_items, "sandwich": sandwich}.get(
         a.dataset, lambda: hm(a.customers, a.seed))()
 
 

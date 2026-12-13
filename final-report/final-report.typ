@@ -29,6 +29,7 @@
 #let uci-url = "https://archive.ics.uci.edu/dataset/502/online+retail+ii"
 #let cj-url = "https://github.com/bradleyboehmke/completejourney"
 #let bakery-url = "https://www.kaggle.com/datasets/akashdeepkuila/bakery"
+#let sandwich-url = "https://data.mendeley.com/datasets/9hntk3wbwc/1"
 #let hm-url = "https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data"
 #let blue-link(url, body) = link(url, underline(text(fill: rgb("#1a56db"), body)))
 #let note(body) = align(center, text(size: 11.5pt, fill: theme.muted)[#body])
@@ -115,7 +116,7 @@
 
 // ───────────────────────── Goals ─────────────────────────
 
-// Same slide as final-proposal page 4, with the four datasets in the last lines.
+// Same slide as final-proposal page 4, with the five datasets in the last lines.
 #let goal-q(n, key, body) = stack(dir: ttb, spacing: 10pt,
   line(length: 100%, stroke: 1.2pt + theme.accent),
   [#text(size: 28pt, weight: "bold", fill: theme.accent)[Q#n] #h(6pt) #heading2[#key]],
@@ -130,8 +131,8 @@
     goal-q(2, [When], [Do their dense intervals line up with calendar events, or something else?]),
     goal-q(3, [Scale], [How does the window size change what is found? 7, 30 or 90 days?]))
   #v(1fr)
-  #text(size: 15pt, weight: "bold")[#blue-link(uci-url)[UCI Online Retail II] #sym.dot.c #blue-link(cj-url)[Complete Journey] #sym.dot.c #blue-link(bakery-url)[Bread Basket] #sym.dot.c #blue-link(hm-url)[H&M]] \
-  #text(size: 13.5pt)[Four transaction datasets (gift wholesale, grocery, bakery, fashion) across Christmas, Valentine's Day, Mother's Day, ...]
+  #text(size: 15pt, weight: "bold")[#blue-link(uci-url)[UCI Online Retail II] #sym.dot.c #blue-link(cj-url)[Complete Journey] #sym.dot.c #blue-link(bakery-url)[Bread Basket] #sym.dot.c #blue-link(hm-url)[H&M] #sym.dot.c #blue-link(sandwich-url)[Sandwich Analytics]] \
+  #text(size: 13.5pt)[Five transaction datasets (gift wholesale, grocery, bakery, fashion, sandwich chain) across Christmas, Valentine's Day, Mother's Day, ...]
   // #v(8pt)
   // #note[Method from #blue-link(paper-url)[Takahashi et al., arXiv:2604.24122 (2026)]. The paper tests it against promotion campaigns on grocery data. We apply it to a gift retailer and to the calendar.]
   #v(8pt)
@@ -142,6 +143,7 @@
 #let CJ = summary("cjtype")
 #let B = summary("bakery")
 #let HM = summary("hmtype")
+#let SW = summary("sandwich")
 #survey-slide([#section-mark("setup")Datasets], size: 14pt)[
   #v(1fr)
   #rtable(columns: (auto, 1.1fr, auto, auto, auto, 2.3fr), left-cols: 3, size: 13pt,
@@ -154,6 +156,8 @@
       align(left)[Halloween, Christmas, New Year, Valentine's, Mother's Day, Easter],
     [#blue-link(hm-url)[*H&M*]], [Fashion, product type, 50k customers], [#HM.first -- \ #HM.last], n(HM.baskets), n(HM.items),
       align(left)[Black Friday, Christmas, Valentine's, Easter, Midsummer],
+    [#blue-link(sandwich-url)[*Sandwich Analytics*]], [US sandwich chain, 3 stores open all 10 years], [#SW.first -- \ #SW.last], n(SW.baskets), n(SW.items),
+      align(left)[The same 12 US holidays as Complete Journey, every year],
   )
   #v(14pt)
   *We chose these datasets to see whether the same patterns show up across many different events.*
@@ -371,7 +375,7 @@
   #v(1fr)
 ]
 
-// ───────────────────────── Overview: five methods on four datasets ─────────────────────────
+// ───────────────────────── Overview: five methods on five datasets ─────────────────────────
 
 #let other(ds) = {
   let s = summary(ds)
@@ -390,7 +394,7 @@
 #let bc = out("bakery", "cases")
 #let hret = out("hmtype", "return")
 #let hm4 = at(out("hmtype", "methods"), "method", "M4")
-#survey-slide([Overview: five methods on four datasets], size: 12.5pt)[
+#survey-slide([Overview: five methods on five datasets], size: 12.5pt)[
   #align(center, text(size: 11.5pt, fill: theme.muted)[M0 to M4: share of the hidden itemsets each method recovers. M0 is 0% and M2 is 100% by definition. -- : fewer than two years of data.])
   #v(2pt)
   #align(center, rtable(columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto), size: 13.5pt,
@@ -398,7 +402,8 @@
     [Online Retail II], [30], ..other("retail"),
     [Complete Journey], [30], ..other("cjtype"),
     [Bread Basket], [7], ..other("bakery"),
-    [H&M], [30], ..other("hmtype")))
+    [H&M], [30], ..other("hmtype"),
+    [Sandwich Analytics], [30], ..other("sandwich")))
   #v(1fr)
   #grid(columns: (1fr, 1fr, 1.15fr), column-gutter: 20pt,
     [

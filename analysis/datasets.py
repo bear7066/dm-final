@@ -18,6 +18,7 @@ FILES = {
     "completejourney": "transactions_completejourney.csv",
     "cjtype": "transactions_cjtype.csv",
     "bakery": "transactions_bakery.csv",
+    "sandwich": "transactions_sandwich.csv",
     "hm": "transactions_hm.csv",
     "hmtype": "transactions_hmtype.csv",
 }
@@ -53,6 +54,32 @@ EVENTS = {
 }
 
 
+
+
+def us_events(first_year: int, last_year: int) -> list[tuple[str, str]]:
+    """US holidays for every year in the range (same list as Complete Journey)."""
+    from dateutil.easter import easter
+
+    def nth(year, month, weekday, n):          # n-th given weekday of a month; n = -1 for the last
+        days = pd.date_range(f"{year}-{month:02d}-01", periods=31)
+        days = days[(days.month == month) & (days.weekday == weekday)]
+        return days[n if n < 0 else n - 1]
+
+    super_bowl = {2003: "01-26", 2004: "02-01", 2005: "02-06", 2006: "02-05", 2007: "02-04", 2008: "02-03",
+                  2009: "02-01", 2010: "02-07", 2011: "02-06", 2012: "02-05", 2013: "02-03"}
+    out = []
+    for y in range(first_year, last_year + 1):
+        out += [("New Year", f"{y}-01-01"), ("Valentine's Day", f"{y}-02-14"), ("Easter", str(easter(y))),
+                ("Mother's Day (US)", str(nth(y, 5, 6, 2).date())), ("Memorial Day", str(nth(y, 5, 0, -1).date())),
+                ("Father's Day", str(nth(y, 6, 6, 3).date())), ("Independence Day", f"{y}-07-04"),
+                ("Labor Day", str(nth(y, 9, 0, 1).date())), ("Halloween", f"{y}-10-31"),
+                ("Thanksgiving", str(nth(y, 11, 3, 4).date())), ("Christmas", f"{y}-12-25")]
+        if y in super_bowl:
+            out.append(("Super Bowl", f"{y}-{super_bowl[y]}"))
+    return out
+
+
+EVENTS["sandwich"] = (7, us_events(2003, 2013))
 EVENTS["cjtype"] = EVENTS["completejourney"]
 EVENTS["hmtype"] = EVENTS["hm"]
 

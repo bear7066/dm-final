@@ -1,0 +1,38 @@
+{
+  "dataset": "sandwich",
+  "config": {
+    "rho": 0.02,
+    "sigma_min": 10,
+    "kappa": 1,
+    "Ws": [
+      7,
+      30,
+      90
+    ],
+    "W": 30,
+    "max_len": 4,
+    "beta": 0.25,
+    "ls": 0.005,
+    "shuffles": 3,
+    "years": [
+      2011,
+      2012
+    ]
+  },
+  "baskets": 2361647,
+  "items": 581,
+  "days": 3789,
+  "first": "2003-01-01",
+  "last": "2013-05-16",
+  "mean_basket": 2.247458235714313,
+  "lead": 7,
+  "events": 125,
+  "m0": 8,
+  "m0_items": 27,
+  "any_event_base": 0.25917128529955136,
+  "hidden_r_event_mean": 0.26416332278333327,
+  "hidden_above_base": 0.5540540540540541,
+  "m0_in_m2": 1.0,
+  "concentration": null,
+  "frequent_within_lifetime": 0.013513513513513514
+}

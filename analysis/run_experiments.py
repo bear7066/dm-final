@@ -37,6 +37,9 @@ CONFIG = {
                             shuffles=3, years=None),
     "cjtype": dict(rho=0.02, sigma_min=10, kappa=5, Ws=(7, 30, 90), W=30, max_len=4, beta=0.25, ls=0.005,
                    shuffles=3, years=None),
+    # Three stores open 2003-2013; no customer ids, so no customer floor. Return compares 2011 and 2012.
+    "sandwich": dict(rho=0.02, sigma_min=10, kappa=1, Ws=(7, 30, 90), W=30, max_len=4, beta=0.25, ls=0.005,
+                     shuffles=3, years=(2011, 2012)),
     "hm": dict(rho=0.002, sigma_min=10, kappa=5, Ws=(7, 30, 90), W=30, max_len=3, beta=0.25, ls=0.0005,
                shuffles=1, years=None),
     # 50,000-customer sample, product-type level; years=None: compare the first two occurrences of each event
