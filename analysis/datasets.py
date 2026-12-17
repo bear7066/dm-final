@@ -122,7 +122,10 @@ class Data:
 
 
 def load(name: str) -> Data:
-    df = pd.read_csv(DATA / FILES[name], dtype={"Invoice": str, "StockCode": str}, parse_dates=["InvoiceDate"])
+    path = DATA / FILES[name]
+    if not path.exists():                      # the larger files are stored gzipped in the repository
+        path = path.with_name(path.name + ".gz")
+    df = pd.read_csv(path, dtype={"Invoice": str, "StockCode": str}, parse_dates=["InvoiceDate"])
     df = df.drop_duplicates(["Invoice", "StockCode"])
     if name == "retail":
         # Invoices without a customer (8%) average 72 items, and runs of 300+ item invoices make

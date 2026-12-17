@@ -27,6 +27,26 @@ python analysis/figure_data.py                        # 報告三張示意圖用
 
 Online Retail II 第一次使用時需要 `data/transactions.csv`、`data/items_retail.csv`、`data/customers_retail.csv`（由 `online_retail_II.xlsx` 產生）。結果寫在 `analysis/out/<dataset>/`。
 
+## 資料集
+
+`data/` 內附四個資料集轉換後的檔案（`Invoice, StockCode, InvoiceDate` 三欄，另有品名表與顧客對照表），可以直接跑實驗。較大的交易檔以 gzip 壓縮，程式會直接讀取。
+
+| 資料集 | 檔案 | 來源 | 授權 |
+|---|---|---|---|
+| Online Retail II | `transactions.csv` | [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/502/online+retail+ii)，Chen, D. (2012) | CC BY 4.0 |
+| Complete Journey（單品與商品類型） | `transactions_completejourney.csv.gz`、`transactions_cjtype.csv.gz` | [completejourney R 套件](https://github.com/bradleyboehmke/completejourney)，資料來自 84.51° | CC0 |
+| Bread Basket | `transactions_bakery.csv` | [Kaggle: Bakery Sales Dataset](https://www.kaggle.com/datasets/akashdeepkuila/bakery) | CC0 |
+| Sandwich Analytics | `transactions_sandwich.csv.gz` | [Mendeley Data](https://data.mendeley.com/datasets/9hntk3wbwc/1) | CC BY 4.0 |
+
+這些檔案都經過修改：去除退貨與非商品列、每張收據每個品項只留一列；Online Retail II 只保留有顧客編號的發票；Complete Journey 另有合併成商品類型的版本；Sandwich Analytics 只保留全期營運的三家分店（1、2、4）。細節見 `analysis/convert_datasets.py`。
+
+H&M 是 Kaggle 競賽資料，不能轉載，所以沒有附上。要重現需自行到[競賽頁面](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data)登入並接受規則，下載 `transactions_train.csv` 與 `articles.csv` 到 `data/raw/hm/`，再執行：
+
+```sh
+python analysis/convert_datasets.py hm --customers 50000
+python analysis/convert_datasets.py hm-items
+```
+
 ## 編譯投影片
 
 需要 [Typst](https://typst.app/)（以 0.14.2 測試）與 XeLaTeX，在 repo 根目錄執行：

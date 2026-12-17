@@ -1,4 +1,19 @@
-data/
+# data/: only the converted files of the redistributable datasets are tracked.
+# Raw downloads, local uncompressed copies and everything from H&M (Kaggle competition data) stay out.
+data/*
+!data/transactions.csv
+!data/items_retail.csv
+!data/customers_retail.csv
+!data/transactions_completejourney.csv.gz
+!data/items_completejourney.csv
+!data/customers_completejourney.csv
+!data/transactions_cjtype.csv.gz
+!data/items_cjtype.csv
+!data/customers_cjtype.csv
+!data/transactions_bakery.csv
+!data/items_bakery.csv
+!data/transactions_sandwich.csv.gz
+!data/items_sandwich.csv
 __pycache__/
 .DS_Store
 final-report/fig/*.pdf
