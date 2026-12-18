@@ -1,0 +1,21 @@
+dataset,category,hidden_patterns,share,rise_median,top_event
+Online Retail II,Christmas,73,0.038,6.02,Halloween
+Online Retail II,Heart / love,429,0.226,6.69,Valentine's Day
+Online Retail II,Lunch bag,523,0.275,5.55,no event
+Online Retail II,Hot water bottle,116,0.061,5.79,Christmas
+Online Retail II,Bunting / party,62,0.033,6.24,Father's Day
+Online Retail II,Baking,229,0.12,6.33,Valentine's Day
+Complete Journey,Milk,23,0.697,1.36,Christmas
+Complete Journey,Bread / buns,9,0.273,1.36,Father's Day
+Complete Journey,Fruit,4,0.121,1.5,Easter
+Bread Basket,Coffee / tea,23,0.622,3.39,no event
+Bread Basket,Bread,12,0.324,2.9,Mother's Day (UK)
+Bread Basket,Cake / pastry,13,0.351,3.39,no event
+H&M,Swimwear,8,0.16,2.47,Easter
+H&M,Summer tops/shorts,15,0.3,2.76,Easter
+H&M,Dress,9,0.18,2.27,Easter
+H&M,Knitwear,12,0.24,2.25,no event
+H&M,Underwear,8,0.16,2.0,Easter
+Sandwich Analytics,Chips,41,0.554,3.15,no event
+Sandwich Analytics,Drink,36,0.486,3.49,no event
+Sandwich Analytics,Bacon add-on,16,0.216,13.33,Halloween

@@ -1,0 +1,3 @@
+,real,shuffled_mean,shuffled_sd,beyond_chance,lo,hi
+hidden,37.0,17.6,1.8,0.523,0.431,0.595
+bursts (rise >= 2),37.0,12.9,2.8,0.651,0.514,0.771

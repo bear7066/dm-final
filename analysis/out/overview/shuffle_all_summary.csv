@@ -1,0 +1,11 @@
+dataset,group,real,shuffled_mean,shuffled_sd,beyond_chance,lo,hi
+Online Retail II,hidden,1901.0,205.2,20.4,0.892,0.876,0.909
+Online Retail II,bursts (rise >= 2),1847.0,45.4,17.5,0.975,0.958,0.989
+Complete Journey,hidden,33.0,13.8,1.0,0.583,0.53,0.622
+Complete Journey,bursts (rise >= 2),1.0,0.0,0.0,1.0,1.0,1.0
+Bread Basket,hidden,37.0,17.6,1.8,0.523,0.431,0.595
+Bread Basket,bursts (rise >= 2),37.0,12.9,2.8,0.651,0.514,0.771
+H&M,hidden,50.0,3.7,0.5,0.926,0.92,0.94
+H&M,bursts (rise >= 2),35.0,0.0,0.0,1.0,1.0,1.0
+Sandwich Analytics,hidden,74.0,6.2,0.4,0.916,0.905,0.919
+Sandwich Analytics,bursts (rise >= 2),65.0,0.0,0.0,1.0,1.0,1.0
