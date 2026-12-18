@@ -1,8 +1,4 @@
-"""Page 9 extensions 1-3, from the results already in analysis/out/ (no re-mining, no data/ needed).
-
-Usage (from the repo root):  python analysis/overview_extension.py
-Writes analysis/out/overview/{bursts.csv, items.csv, categories.csv}.
-
+"""
 1. Real bursts vs threshold-edge patterns: rise = peak local support / global support.
    A hidden pattern is a "burst" when rise >= RISE_MIN, and "near threshold" when its global
    support is already >= NEAR * rho (it only wobbles across rho).
@@ -15,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 OUT = Path(__file__).parent / "out"
-DATASETS = {"retail": "Online Retail II", "cjtype": "Complete Journey", "bakery": "Bread Basket", "hmtype": "H&M", "sandwich": "Sandwich Analytics"}
+DATASETS = {"retail": "Online Retail II", "cjtype": "Complete Journey", "bakery": "Bread Basket", "hmtype": "H&M"}
 RHO = 0.02          # rho of all four configs in run_experiments.CONFIG
 RISE_MIN = 2.0      # "real burst": at its peak at least twice its global support
 NEAR = 0.75         # "near threshold": global support >= 0.75 * rho (1.5%)
@@ -26,7 +22,6 @@ CATEGORIES = {
     "hmtype": {"Swimwear": "swim|bikini", "Summer tops/shorts": "shorts|vest top", "Dress": "dress",
                "Knitwear": "sweater|cardigan", "Underwear": "underwear|bra|briefs"},
     "cjtype": {"Milk": "milk", "Bread / buns": "bread|buns|rolls", "Fruit": "fruit|berries|bananas"},
-    "sandwich": {"Chips": "chips", "Drink": "drink", "Bacon add-on": "bacon"},
     "bakery": {"Coffee / tea": "coffee|tea", "Bread": "bread", "Cake / pastry": "cake|brownie|pie|medialuna"},
 }
 
