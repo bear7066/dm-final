@@ -100,6 +100,7 @@
   chapter-entry("objective", [Goals]),
   chapter-entry("setup", [Exp Setups]),
   chapter-entry("analysis", [Analysis]),
+  chapter-entry("insights", [Extra Insights]),
   chapter-entry("conclusions", [Conclusions]),
   chapter-entry("distribution", [Distributions]),
 )
@@ -375,57 +376,122 @@
   #v(1fr)
 ]
 
-// ───────────────────────── Overview: five methods on five datasets ─────────────────────────
+// ───────────────────────── Overview (page 9): five methods on five datasets ─────────────────────────
 
-#let other(ds) = {
-  let s = summary(ds)
-  let r = at(out(ds, "q1"), "W", s.config.W)
-  let m = out(ds, "methods")
-  let m4 = at(m, "method", "M4")
-  // M0 recovers none by definition. M4 needs the same month in two years of data.
-  // Hidden = found by M2 and not by M0, so M0 is 0% and M2 is 100% by definition.
-  (n(r.hidden), pct(r.beyond_chance),
-   pct(at(m, "method", "M0").hidden_share), pct(at(m, "method", "M1").hidden_share),
-   pct(at(m, "method", "M2").hidden_share), pct(at(m, "method", "M3").hidden_share),
-   if m4.time.starts-with("n/a") [--] else { pct(m4.hidden_share) },
-   rd(pct(at(m, "method", "Only M2").hidden_share)))
+// ── Page 9 extension (analysis/overview_extension.py, analysis/shuffle_ci.py) ──
+#let ov(f) = csv("../analysis/out/overview/" + f + ".csv", row-type: dictionary)
+#let bursts = ov("bursts")
+#let shuf = ov("shuffle_all_summary")
+#let cats = ov("categories")
+#let OB(ds) = at(bursts, "dataset", ds)
+#let OS(ds, g) = shuf.find(r => r.dataset == ds and r.group.starts-with(g))
+#let rng(r) = [#pct(r.beyond_chance) #text(size: 0.8em, fill: theme.muted)[(#pct(r.lo)–#pct(r.hi))]]
+#let names = ("Online Retail II", "H&M", "Complete Journey", "Bread Basket")
+#let names5 = ("Online Retail II", "H&M", "Sandwich Analytics", "Complete Journey", "Bread Basket")
+#let ov-row(ds) = {
+  let b = OB(ds)
+  let s = OS(ds, "hidden")
+  (ds, b.W, n(b.hidden), if s != none { rng(s) } else [#pct(b.beyond_chance) #text(size: 0.8em, fill: theme.muted)[(3 shuffles)]], x1(b.rise_median), [#n(b.bursts) (#pct(b.burst_share))],
+   pct(b.M1), pct(b.M3), if ds in ("Complete Journey", "Bread Basket") [--] else { pct(b.M4) }, rd(pct(b.at("Only M2"))))
 }
-#let cjc = out("cjtype", "cases")
-#let bc = out("bakery", "cases")
-#let hret = out("hmtype", "return")
-#let hm4 = at(out("hmtype", "methods"), "method", "M4")
+
 #survey-slide([Overview: five methods on five datasets], size: 12.5pt)[
-  #align(center, text(size: 11.5pt, fill: theme.muted)[M0 to M4: share of the hidden itemsets each method recovers. M0 is 0% and M2 is 100% by definition. -- : fewer than two years of data.])
+  #note[Hidden = dense in some window (M2) but not frequent overall (M0). Beyond chance from 20 date shuffles (95% range). Rise = peak local support ÷ global support; real burst = rise ≥ 2. M1–M4: share of the hidden itemsets each recovers. -- : under two years of data.]
   #v(2pt)
-  #align(center, rtable(columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto), size: 13.5pt,
-    ([Dataset], [$W$], [Hidden], [Beyond chance], [M0], [M1], [M2], [M3], [M4], [Only M2]),
-    [Online Retail II], [30], ..other("retail"),
-    [Complete Journey], [30], ..other("cjtype"),
-    [Bread Basket], [7], ..other("bakery"),
-    [H&M], [30], ..other("hmtype"),
-    [Sandwich Analytics], [30], ..other("sandwich")))
+  #align(center, rtable(columns: 10, size: 13pt,
+    ([Dataset], [$W$], [Hidden], [Beyond chance], [Median rise], [Real bursts], [M1], [M3], [M4], [Only M2]),
+    ..names5.map(ov-row).flatten()))
   #v(1fr)
-  #grid(columns: (1fr, 1fr, 1.15fr), column-gutter: 20pt,
+  #grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 14pt,
     [
-      #heading2(size: 11.5pt)[Complete Journey: weak but visible peaks]
-      - Hamburger + hot dog buns: #cjc.at(1).longest, Memorial Day to July 4 (BBQ season)
-      - Milk + sugar, milk + cream cheese: Oct--Dec (holiday baking)
-      - Groceries are steady: rise ≤ 2.2
+      #set text(size: 11pt)
+      #heading2(size: 10.5pt)[Gifts & fashion: real bursts]
+      - Gifts: #pct(OB("Online Retail II").burst_share) of hidden patterns at least double; median rise #x1(OB("Online Retail II").rise_median)
+      - H&M: summer clothes Apr–Aug in both years, so M4 recovers #pct(OB("H&M").M4) (gifts #pct(OB("Online Retail II").M4))
+      - ±1–2% over 20 shuffles: stable
     ],
     [
-      #heading2(size: 11.5pt)[Bread Basket: too small to trust]
-      - Coffee + vegan mince pie: #bc.at(1).longest (Christmas)
-      - Bread + Spanish brunch: the week before Mother's Day
-      - 9,465 itemsets, 2 items each: half of the hidden patterns are chance
+      #set text(size: 11pt)
+      #heading2(size: 10.5pt)[Sandwich chain: menu, not calendar]
+      - #pct(OB("Sandwich Analytics").burst_share) real bursts, median rise #x1(OB("Sandwich Analytics").rise_median): items and add-ons sold hard for a few months (48 of 74 start by 2005)
+      - 32% tie to no event; M4 0%: no pattern is dense in the same month of all 10 years
+      - No customer ids: κ not applied
     ],
     [
-      #heading2(size: 11.5pt)[H&M: seasons return, and a lockdown]
-      - Shorts + vest top / T-shirt: dense from spring to August in both years. Return: Easter #pct(at(hret, "event", "Easter").share), Midsummer #pct(at(hret, "event", "Midsummer").share) (gifts: 4--18%)
-      - So M4 recovers #pct(hm4.hidden_share) here vs. #pct(at(methods, "method", "M4").hidden_share) for gifts
-      - Dress + T-shirt + trousers and underwear were dense only in #rd[Mar--May 2020]. That was the lockdown, not a calendar event.
+      #set text(size: 11pt)
+      #heading2(size: 10.5pt)[Grocery: threshold wobble]
+      - Hamburger + hot dog buns peak in BBQ season, but rise ≤ 2.2
+      - #pct(OB("Complete Journey").near_threshold) already sit at ≥ 1.5% overall (ρ = 2%); 70% contain milk
+      - #OB("Complete Journey").bursts real burst; M1, M3 find 85–88%
+    ],
+    [
+      #set text(size: 11pt)
+      #heading2(size: 10.5pt)[Bakery: too small to trust]
+      - Coffee + vegan mince pie before Christmas
+      - Only M2 #pct(OB("Bread Basket").at("Only M2")), but beyond chance #pct(OS("Bread Basket", "hidden").beyond_chance), widest range (#pct(OS("Bread Basket", "hidden").lo)–#pct(OS("Bread Basket", "hidden").hi))
+      - About 350 baskets per 7-day window
     ])
   #v(1fr)
-  #soft[We mostly saw local density in #rd[gift and seasonal-goods] patterns (gifts, summer clothes). It's rare for daily needs. M1 and M3 already find most of those cases.]
+  #soft[M2 adds most where demand #rd[jumps] (median rise ≥ 2) and the data is large: gifts, seasonal clothes, a changing menu. In steady groceries, "hidden" patterns are frequent pairs wobbling around ρ.]
+]
+
+// Beyond-chance range bar: track 0–100%, bar from lo to hi, dot at the mean.
+#let rbar(r, color) = box(width: 100%, height: 12pt, {
+  place(horizon, line(length: 100%, stroke: 0.5pt + theme.border))
+  let lo = float(r.lo) * 100%
+  let hi = float(r.hi) * 100%
+  place(horizon, dx: lo, box(width: hi - lo, height: 6pt, radius: 3pt, fill: color.lighten(55%)))
+  place(horizon, dx: float(r.beyond_chance) * 100% - 4pt, circle(radius: 4pt, fill: color, stroke: 1.5pt + theme.background))
+})
+
+#survey-slide([Overview: why the datasets differ], size: 12.5pt)[
+  #v(2pt)
+  #grid(columns: (1fr, 1.15fr, 1.1fr), column-gutter: 22pt,
+    [
+      #heading2(size: 11.5pt)[1. Real burst or wobble?]
+      #v(4pt)
+      #rtable(columns: 3, size: 12pt,
+        ([Dataset], [Near ρ#super[a]], [Rise ≥ 2]),
+        ..names5.map(ds => (ds.replace(" Analytics", ""), pct(OB(ds).near_threshold), rd(pct(OB(ds).burst_share)))).flatten())
+      #text(size: 10pt, fill: theme.muted)[#super[a] global support ≥ 1.5% with ρ = 2%]
+      #v(6pt)
+      Complete Journey's (grocery) hidden patterns are frequent pairs (milk + cereal) that cross ρ for a few weeks. Online Retail II (gift) patterns jump from about 0.2% to 2% or more.
+    ],
+    [
+      #heading2(size: 11.5pt)[2. Chance, measured 20×]
+      #v(4pt)
+      #text(size: 10.5pt, fill: theme.muted)[Beyond chance: dot = mean, bar = 95% range]\
+      #text(size: 10.5pt, fill: theme.muted)[#box(circle(radius: 3.5pt, fill: theme.primary)) all hidden #h(8pt) #box(circle(radius: 3.5pt, fill: theme.accent)) real bursts (rise ≥ 2)]
+      #v(4pt)
+      #grid(columns: (auto, 1fr), column-gutter: 8pt, row-gutter: 5pt, align: horizon,
+        ..names5.map(ds => {
+          let b = OS(ds, "bursts")
+          (text(size: 11pt, weight: "bold")[#ds.replace("Online Retail II", "Online Retail").replace("Complete Journey", "Compl. Journey").replace(" Analytics", "")],
+           stack(dir: ttb, spacing: 3pt, rbar(OS(ds, "hidden"), theme.primary),
+             if float(b.real) >= 2 { rbar(b, theme.accent) } else { box(height: 12pt, align(horizon, text(size: 9.5pt, fill: theme.muted)[only #n(b.real) real burst])) }))
+        }).flatten(),
+        [], grid(columns: (1fr, 1fr, 1fr), text(size: 9.5pt, fill: theme.muted)[0%], align(center, text(size: 9.5pt, fill: theme.muted)[50%]), align(right, text(size: 9.5pt, fill: theme.muted)[100%])))
+      #v(6pt)
+      #text(size: 11pt)[Chance sits in the wobbling patterns: for Online Retail II it drops from 11% to 2% among real bursts. Bakery is the exception: its windows are too small.]
+    ],
+    [
+      #heading2(size: 11.5pt)[3. What the hidden patterns are]
+      #v(4pt)
+      #let c(ds, k) = at(cats.filter(r => r.dataset == ds), "category", k)
+      #rtable(columns: 3, size: 12pt,
+        ([Category], [Hidden], [Tied to]),
+        [Lunch bag], pct(c("Online Retail II", "Lunch bag").share), [no event#super[b]],
+        [Heart / love], pct(c("Online Retail II", "Heart / love").share), [Valentine's],
+        [Baking], pct(c("Online Retail II", "Baking").share), [Valentine's],
+        [Hot water bottle], pct(c("Online Retail II", "Hot water bottle").share), [Christmas],
+        [Christmas], pct(c("Online Retail II", "Christmas").share), [Halloween#super[c]],
+        table.hline(stroke: thin),
+        [H&M summer tops], pct(c("H&M", "Summer tops/shorts").share), [Easter],
+        [Grocery: milk], pct(c("Complete Journey", "Milk").share), [--])
+      #text(size: 10pt, fill: theme.muted)[Online Retail II unless named. #super[b] likely back to school (p. 12).\ #super[c] Christmas stock bought in October (p. 10).]
+    ])
+  #v(1fr)
+  #soft[Before mining local density, check the #rd[rise]: a dataset whose patterns barely move (rise ≈ 1) gains little from M2, and a small one needs a shuffle test before any pattern is trusted.]
 ]
 
 // ───────────────────────── Q2 ─────────────────────────
@@ -570,17 +636,63 @@
   #v(1fr)
 ]
 
+// ───────────────────────── Extra insights ─────────────────────────
+// ── Extra insights + revised conclusions (page-9 extension data in analysis/out/overview/) ──
+#let hret = out("hmtype", "return")
+#let noev = at(q2, "event", "no event")
+#let retshares = ret.map(r => float(r.share))
+
+// One insight card: letter, title, observation, evidence, so-what.
+#let card(letter, title, obs, ev, so) = block(width: 100%, height: 305pt, breakable: false, inset: 12pt, radius: 6pt,
+  stroke: 0.6pt + theme.border, fill: theme.background, {
+    set par(leading: 0.55em, spacing: 0.7em)
+    text(size: 24pt, weight: "bold", fill: theme.accent)[#letter]
+    h(6pt)
+    text(size: 14.5pt, weight: "bold", fill: theme.primary)[#title]
+    v(2pt)
+    text(size: 12pt, style: "italic", fill: theme.text)[#obs]
+    v(4pt)
+    heading2(size: 9.5pt)[Evidence]
+    v(-2pt)
+    set text(size: 11.5pt)
+    ev
+    v(1fr)
+    block(width: 100%, inset: 8pt, radius: 4pt, fill: theme.accent.lighten(92%), text(size: 12pt)[#text(weight: "bold", fill: theme.accent)[So what: ] #so])
+  })
+
+#survey-slide([#section-mark("insights")Extra insights], subtitle: [What the three answers mean for a shop, and for whoever mines one], size: 12pt)[
+  #v(2pt)
+  #grid(columns: (1fr, 1fr, 1fr), column-gutter: 16pt,
+    card("1", [The data sets the event], [Buyers move before the calendar, by a lead time that depends on the business, and the patterns expire.], [
+      - Christmas items: 88% of dense days in Sep–Nov, 9% in December. Paper Chain Kit: three months early.
+      - Bakery: the week before Mother's Day.
+      - Gifts: only #pct(calc.min(..retshares))–#pct(calc.max(..retshares)) dense before the same event in both years; M4 recovers #pct(at(methods, "method", "M4").hidden_share). H&M seasons repeat: #pct(at(hret, "event", "Midsummer").share)–#pct(at(hret, "event", "Easter").share).
+    ], [Learn each event's lead time from the data instead of a fixed window, and re-mine every season where the range changes.]),
+    card("2", [M2 finds unlisted events], [Many dense intervals match no calendar event at all.], [
+      - #pct(noev.tied_share) of hidden gift patterns tie to no event.
+      - Jun–Sep 2011: 462 patterns, 369 with no event; lunch bags: back to school.
+      - H&M: dresses, T-shirts, trousers dense only in Mar–May 2020, the lockdown.
+      - Sandwich: add-ons and items selling hard for a few months, likely menu changes.
+    ], [Use M2 to discover events (school terms, weather, lockdowns, promotions), not only to check a holiday list.]),
+    card("3", [Two checks before mining], [The same method is worth a lot on one dataset and little on another.], [
+      - Median rise vs Only M2: gifts #x1(OB("Online Retail II").rise_median) → #pct(OB("Online Retail II").at("Only M2")), H&M #x1(OB("H&M").rise_median) → #pct(OB("H&M").at("Only M2")), grocery #x1(OB("Complete Journey").rise_median) → #pct(OB("Complete Journey").at("Only M2")).
+      - Grocery: #pct(OB("Complete Journey").near_threshold) of hidden patterns only wobble around ρ.
+      - Beyond chance over 20 shuffles: Sandwich #pct(OS("Sandwich Analytics", "hidden").beyond_chance) (#pct(OS("Sandwich Analytics", "hidden").lo)–#pct(OS("Sandwich Analytics", "hidden").hi)), bakery only #pct(OS("Bread Basket", "hidden").beyond_chance) (#pct(OS("Bread Basket", "hidden").lo)–#pct(OS("Bread Basket", "hidden").hi)).
+    ], [Look at the rise to see if M2 is worth it, and shuffle the dates to see if its results can be trusted.]),
+  )
+]
+
 // ───────────────────────── Conclusion ─────────────────────────
 
-#survey-slide([#section-mark("conclusions")Conclusions], size: 17pt)[
+#survey-slide([#section-mark("conclusions")Conclusions], size: 16pt)[
   #v(1fr)
-  #set list(spacing: 1.05em)
+  #set list(spacing: 0.95em)
   - M0 found #n(R.m0) itemsets, and our sliding window found #rd[#n(hid30)] more that were frequent only for a while.
-  - Of those extra itemsets, #rd(pct(q1W(30).beyond_chance)) were beyond chance and #rd(pct(only.hidden_share)) showed up only with M2.
-  - Patterns showed up #rd[early]. Christmas items were dense mainly from September through November, and heart-themed items in January.
+  - Of those extra itemsets, #rd(pct(q1W(30).beyond_chance)) were beyond chance (#pct(OS("Online Retail II", "hidden").lo)–#pct(OS("Online Retail II", "hidden").hi) over 20 shuffles) and #rd(pct(only.hidden_share)) showed up only with M2.
+  - Patterns showed up #rd[early]: Christmas items were dense mainly from September through November, heart-themed items in January. Most did not repeat the next year (#pct(calc.min(..retshares))–#pct(calc.max(..retshares))).
   - $W = 7$ days caught bursts, a month-long window caught events, and $W = 90$ days caught seasons.
   - We measured support within each window, required at least 5 distinct customers, and used shuffled dates to check for chance.
-  - Local density was clearest in gifts and seasonal goods and much weaker in the grocery and bakery data.
+  - M2 pays off where demand #rd[jumps] (median rise ≥ 2) and the data is large: gifts, seasonal clothes, a changing menu. In grocery, #pct(OB("Complete Journey").near_threshold) of "hidden" patterns only wobble around ρ, and the bakery is too small to trust.
   #v(1fr)
 ]
 
@@ -594,10 +706,10 @@
     stroke: (x, y) => (left: if x > 0 { thin }, top: if y > 1 { 0.5pt + luma(215) }),
     table.hline(stroke: hl), table.header(text(weight: "bold")[Work], text(weight: "bold")[Member]), table.hline(stroke: hl),
     [Report], who[翁豪蔚、學長、孫翊維],
-    [Analysis and slide edits: pages 6, 7, 8], who[陳浚緯],
-    [Analysis and slide edits: page 9, conclusions, extra insight], who[楊承恩],
-    [Analysis and slide edits: pages 10, 11, 12], who[鄭光希],
-    [Analysis and slide edits: page 13], who[黃思璇],
+    [Analysis and slide edits: pages 7, 8, 9], who[陳浚緯],
+    [Analysis and slide edits: pages 10, 11, 16, 17 ], who[楊承恩],
+    [Analysis and slide edits: pages 12, 13, 14], who[鄭光希],
+    [Analysis and slide edits: page 15], who[黃思璇],
     [Dataset collection], who[翁豪蔚、黃思璇、學長],
     [Define M0–M4, run experiments, team coordination, slide creation], who[王冠智],
     table.hline(stroke: hl))
