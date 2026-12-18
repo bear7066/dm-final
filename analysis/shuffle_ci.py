@@ -1,9 +1,4 @@
-"""Page 9 extension 4: more date shuffles, so "beyond chance" gets a range, also for real bursts.
-
-Usage (from the repo root, needs data/):
-    python analysis/shuffle_ci.py bakery 20      # also cjtype, hmtype, retail (retail takes longer)
-Writes analysis/out/overview/shuffle_<dataset>.csv (one row per shuffle) and prints a summary.
-
+"""
 Same mining as run_experiments.py (same CONFIG, same M2 rules, same shuffle: basket days permuted,
 baskets per day kept). For the real data and for every shuffle it counts
     hidden  = multi-item M2 patterns not in M0
