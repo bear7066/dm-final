@@ -700,34 +700,19 @@
 
 // Work distribution, from the team. Names in Chinese (Songti TC).
 #let who(body) = text(font: "Songti TC", body)
-#survey-slide([#section-mark("distribution")Distributions], size: 14pt)[
+#survey-slide([#section-mark("distribution")Distributions], size: 15pt)[
   #v(1fr)
-  #grid(columns: (1fr, auto), column-gutter: 26pt, align: horizon,
-    table(columns: (1fr, auto), inset: (x: 8pt, y: 7pt), align: left,
-      stroke: (x, y) => (left: if x > 0 { thin }, top: if y > 1 { 0.5pt + luma(215) }),
-      table.hline(stroke: hl), table.header(text(weight: "bold")[Work], text(weight: "bold")[Member]), table.hline(stroke: hl),
-      [Report], who[翁豪蔚、學長、孫翊維],
-      [Analysis and slide edits: pages 7, 8, 9], who[陳浚緯],
-      [Analysis and slide edits: pages 10, 11, 16, 17], who[楊承恩],
-      [Analysis and slide edits: pages 12, 13, 14], who[鄭光希],
-      [Analysis and slide edits: page 15], who[黃思璇],
-      [Dataset collection], who[翁豪蔚、黃思璇、學長],
-      [Define M0–M4, run experiments, team coordination, slide creation], who[王冠智],
-      table.hline(stroke: hl)),
-    table(columns: (auto, auto), inset: (x: 8pt, y: 7pt), align: (left, right),
-      stroke: (x, y) => (left: if x > 0 { thin }, top: if y > 1 { 0.5pt + luma(215) }),
-      table.hline(stroke: hl), table.header(text(weight: "bold")[Member], text(weight: "bold")[Share]), table.hline(stroke: hl),
-      who[王冠智], [20%],
-      who[楊承恩], [15%],
-      who[陳浚緯], [13%],
-      who[鄭光希], [13%],
-      who[學長], [12%],
-      who[翁豪蔚], [9%],
-      who[黃思璇], [9%],
-      who[孫翊維], [9%],
-      table.hline(stroke: hl),
-      text(weight: "bold")[Total], text(weight: "bold")[100%],
-      table.hline(stroke: hl)))
+  #table(columns: (1fr, auto), inset: (x: 8pt, y: 7pt), align: left,
+    stroke: (x, y) => (left: if x > 0 { thin }, top: if y > 1 { 0.5pt + luma(215) }),
+    table.hline(stroke: hl), table.header(text(weight: "bold")[Work], text(weight: "bold")[Member (share)]), table.hline(stroke: hl),
+    [Report], [#who[翁豪蔚] 9%#who[、學長] 12%#who[、孫翊維] 9%],
+    [Analysis and slide edits: pages 7, 8, 9], [#who[陳浚緯] 13%],
+    [Analysis and slide edits: pages 10, 11, 16, 17], [#who[楊承恩] 15%],
+    [Analysis and slide edits: pages 12, 13, 14], [#who[鄭光希] 13%],
+    [Analysis and slide edits: page 15], [#who[黃思璇] 9%],
+    [Dataset collection], who[翁豪蔚、黃思璇、學長],
+    [Define M0–M4, run experiments, team coordination, slide creation], [#who[王冠智] 20%],
+    table.hline(stroke: hl))
   #v(1fr)
 ]
 
