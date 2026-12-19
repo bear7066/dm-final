@@ -102,7 +102,7 @@
   chapter-entry("analysis", [Analysis]),
   chapter-entry("insights", [Extra Insights]),
   chapter-entry("conclusions", [Conclusions]),
-  chapter-entry("distribution", [Distributions]),
+  chapter-entry("distribution", [Work Distribution]),
 )
 #survey-slide([#contents-mark;Contents])[
   #v(1fr)
@@ -700,9 +700,9 @@
 
 // Work distribution, from the team. Names in Chinese (Songti TC).
 #let who(body) = text(font: "Songti TC", body)
-#survey-slide([#section-mark("distribution")Distributions], size: 14pt)[
+#survey-slide([#section-mark("distribution")Work Distribution], size: 14pt)[
   #v(1fr)
-  #grid(columns: (1fr, auto), column-gutter: 26pt, align: horizon,
+  #grid(columns: (1fr, auto), column-gutter: 26pt, align: top,
     table(columns: (1fr, auto), inset: (x: 8pt, y: 7pt), align: left,
       stroke: (x, y) => (left: if x > 0 { thin }, top: if y > 1 { 0.5pt + luma(215) }),
       table.hline(stroke: hl), table.header(text(weight: "bold")[Work], text(weight: "bold")[Member]), table.hline(stroke: hl),
