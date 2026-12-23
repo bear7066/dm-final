@@ -1,0 +1,5 @@
+key,what,n,discounted_share,depth,coupon_share,median,share_above_0_3,share_positive,null_median,p_value,share_diff_ge_5pt
+all,all lines,1442480,0.5009421274471743,0.15683845390479192,0.013099661693749654,,,,,,
+weekly,items with support >= 1%: weekly basket share vs weekly discount rate (Spearman),226,,,,0.3166424770198355,0.5176991150442478,,,,
+W7,hidden patterns W=7: discount rate on dense days minus other days,171,,,,0.10731822303013831,,0.9239766081871345,-0.007074292304318233,0.004975124378109453,0.7894736842105263
+W30,hidden patterns W=30: discount rate on dense days minus other days,33,,,,0.054740273146885954,,0.7272727272727273,-0.0014767436459509065,0.004975124378109453,0.5757575757575758

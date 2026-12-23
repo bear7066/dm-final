@@ -102,6 +102,7 @@
   chapter-entry("analysis", [Analysis]),
   chapter-entry("insights", [Extra Insights]),
   chapter-entry("conclusions", [Conclusions]),
+  chapter-entry("answers", [Answers to Course Questions]),
   chapter-entry("distribution", [Work Distribution]),
 )
 #survey-slide([#contents-mark;Contents])[
@@ -696,6 +697,103 @@
   #v(1fr)
 ]
 
+// ───────────────────────── Answers to course questions ─────────────────────────
+// Numbers from analysis/course_questions.py (analysis/out/course/).
+#let crs(f) = out("course", f)
+#let flat = crs("flat")
+#let cjd = crs("cj_discount")
+#let cjp = crs("cj_discount_patterns")
+#let hmi = crs("hm_items")
+#let hmp = crs("hm_patterns")
+#let hmc = crs("hm_channel")
+#let FL(ds) = at(flat, "dataset", ds)
+#let CD(k) = at(cjd, "key", k)
+#let pts(x) = str(calc.round(float(x) * 100, digits: 0)) + " pts"
+#let x2(x) = str(calc.round(float(x), digits: 2)) + "×"
+#let qhead(body) = text(size: 15pt, weight: "bold", fill: theme.primary)[#body]
+
+#survey-slide([#section-mark("answers")Answers to course questions: 1. Complete Journey],
+  subtitle: [Why so few hidden patterns? Can we see the store's discounts?], size: 13pt)[
+  #grid(columns: (1fr, 1fr), column-gutter: 26pt,
+    [
+      #qhead[Few hidden patterns: grocery demand is flat]
+      #v(2pt)
+      #rtable(columns: (1fr, auto, auto, auto), size: 12.5pt,
+        ([Dataset], [Peak / average], [Items that double], [Hidden]),
+        [Gifts], x1(FL("retail").peak_over_global_median), pct(FL("retail").share_peak_ge_2), n(hid30),
+        [Sandwiches], x1(FL("sandwich").peak_over_global_median), pct(FL("sandwich").share_peak_ge_2), OB("Sandwich Analytics").hidden,
+        [Clothes], x1(FL("hmtype").peak_over_global_median), pct(FL("hmtype").share_peak_ge_2), OB("H&M").hidden,
+        [#rd[Grocery]], rd(x2(FL("cjtype").peak_over_global_median)), rd(pct(FL("cjtype").share_peak_ge_2)), rd(OB("Complete Journey").hidden))
+      #note[Peak / average: an item's best 30-day support over its overall support (median item).]
+      - Yes, it is the grocery store. A hidden pattern is below ρ overall and above ρ in some window. People buy milk and bread all year, so only pairs already just under ρ can cross it.
+      - #pct(OB("Complete Journey").near_threshold) of the #OB("Complete Journey").hidden hidden patterns are at 1.5% or more overall, 22 contain milk, and the median rise is #x2(OB("Complete Journey").rise_median).
+      - A monthly split (M1) already finds #pct(OB("Complete Journey").M1) of them.
+    ],
+    [
+      #qhead[Discounts: yes, in the short bursts]
+      #v(2pt)
+      Every sold line says if it had a shelf discount (#pct(CD("all").discounted_share) had). We did not mine with it, so it can check the guess.
+      #v(2pt)
+      #rtable(columns: (1fr, auto, auto), size: 12.5pt,
+        ([Hidden patterns], [$W = 7$], [$W = 30$]),
+        [Patterns], CD("W7").n, CD("W30").n,
+        [Discount rate, dense days minus other days], rd[+#pts(CD("W7").median)], [+#pts(CD("W30").median)],
+        [Patterns with more discounts when dense], rd(pct(CD("W7").share_positive)), pct(CD("W30").share_positive),
+        [Same gap if the dense days are moved], pts(CD("W7").null_median), pts(CD("W30").null_median))
+      #v(2pt)
+      #let ex(name, label) = { let r = cjp.find(r => r.W == "7" and r.pattern.starts-with(name)); (label, pct(r.rate_dense), pct(r.rate_other)) }
+      #rtable(columns: (1fr, auto, auto), size: 12pt,
+        ([Dense for about a week], [Discounted then], [Other days]),
+        ..ex("Tropical Fruit / Bananas + Stone Fruit", [Bananas + yellow peaches]),
+        ..ex("Berries / Blueberries + Berries / Strawberries", [Blueberries + strawberries]),
+        ..ex("Soft Drinks / Soft Drinks 12/18&15Pk Can + Melons", [Canned soft drinks + watermelon]))
+      #v(2pt)
+      - A week-long burst is a fair guess for a promotion week ($p = #calc.round(float(CD("W7").p_value), digits: 3)$ against moved days), but not proof: fruit in season is cheap and on offer at the same time.
+    ])
+]
+
+#let HI(name) = at(hmi, "item", name)
+#let HC(p) = at(hmc, "period", p)
+#let HB(p) = at(crs("hm_baskets"), "period", p)
+#let hm-only(y) = hmp.filter(r => r.dense == "only " + y)
+#survey-slide([Answers to course questions: 2. H&M in the pandemic],
+  subtitle: [Spring 2020 (15 Mar – 31 May) against the same dates in 2019], size: 13pt)[
+  #grid(columns: (1fr, 1fr), column-gutter: 26pt,
+    [
+      #qhead[The shops closed, and the items changed]
+      #v(2pt)
+      - First four weeks: #n(HC("first 4 weeks of lockdown").store) lines sold in stores, against #n(HC("same 4 weeks 2019").store) a year before. Online went from #pct(HC("same 4 weeks 2019").online_share) to #rd(pct(HC("first 4 weeks of lockdown").online_share)) of sales.
+      #v(2pt)
+      #let it(name, label) = { let r = HI(name); (label, pct(r.spring19, d: 1), pct(r.spring20, d: 1), x2(r.yoy_spring), x2(r.did)) }
+      #rtable(columns: (1fr, auto, auto, auto, auto), size: 12pt,
+        ([Product type], [2019], [2020], [Change], [Net of winter]),
+        ..it("Nightwear / Pyjama set", [Pyjama set]),
+        ..it("Underwear / Bra", [Bra]),
+        ..it("Underwear / Underwear bottom", [Underwear bottom]),
+        ..it("Shoes / Sandals", [Sandals]),
+        table.hline(stroke: thin),
+        ..it("Garment Upper body / Blazer", [Blazer]),
+        ..it("Accessories / Earring", [Earring]),
+        ..it("Accessories / Bag", [Bag]),
+        ..it("Socks & Tights / Underwear Tights", [Underwear tights]))
+      #note[Share of baskets with the product type. Net of winter: the change divided by the change of Jan – mid-Mar, before the lockdown.]
+      - Up: mostly what people wear at home. Down: what they wear to the office or to go out.
+    ],
+    [
+      #qhead[The patterns changed too]
+      #v(2pt)
+      #grid(columns: (1fr, 1fr), column-gutter: 14pt,
+        stat([#hm-only("2020").len()], [itemsets dense only in spring 2020]),
+        stat([#hm-only("2019").len()], [dense in spring 2019, gone in 2020], color: theme.muted))
+      #v(6pt)
+      - #rd[New in 2020]: underwear bought with everyday clothes. Bra + trousers, bra + T-shirt, bra + dress, underwear bottom + trousers (6 of the #hm-only("2020").len()). Also dress + T-shirt + trousers.
+      - #rd[Gone in 2020]: blouse + shirt, blouse + skirt, blouse + shorts (3 of the #hm-only("2019").len()).
+      - Summer did not change: bikini top + bottom, shorts + T-shirt are dense in both years.
+      #v(4pt)
+      #soft[#text(size: 12pt)[*How far this goes.* The data has one lockdown and one earlier spring, so we see what changed, not why. Baskets were also a little larger (#calc.round(float(HB("spring 2019").types_per_basket), digits: 2) → #calc.round(float(HB("spring 2020").types_per_basket), digits: 2) product types), which lifts every pair. Product-type level, 50,000 sampled customers; the store and online counts use all customers.]]
+    ])
+]
+
 // ───────────────────────── Distributions ─────────────────────────
 
 // Work distribution, from the team. Names in Chinese (Songti TC).
@@ -717,14 +815,14 @@
     table(columns: (auto, auto), inset: (x: 8pt, y: 7pt), align: (left, right),
       stroke: (x, y) => (left: if x > 0 { thin }, top: if y > 1 { 0.5pt + luma(215) }),
       table.hline(stroke: hl), table.header(text(weight: "bold")[Member], text(weight: "bold")[Share]), table.hline(stroke: hl),
-      who[王冠智], [20%],
-      who[楊承恩], [13%],
-      who[陳浚緯], [13%],
-      who[鄭光希], [13%],
-      who[黃思璇], [11%],
-      who[邵振皓], [10%],
-      who[翁豪蔚], [10%],
-      who[孫翊維], [10%],
+      who[王冠智], [20.5%],
+      who[邵振皓], [14%],
+      who[翁豪蔚], [13.5%],
+      who[楊承恩], [11%],
+      who[陳浚緯], [11%],
+      who[鄭光希], [10.5%],
+      who[孫翊維], [10.5%],
+      who[黃思璇], [9%],
       table.hline(stroke: hl),
       text(weight: "bold")[Total], text(weight: "bold")[100%],
       table.hline(stroke: hl)))
