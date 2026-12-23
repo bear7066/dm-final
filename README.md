@@ -23,6 +23,7 @@ python analysis/convert_datasets.py sandwich          # 原始檔需用瀏覽器
 python analysis/test_mining.py
 python analysis/run_experiments.py retail             # 也可換成 cjtype、bakery、hmtype、sandwich
 python analysis/figure_data.py                        # 報告三張示意圖用的真實例子（需先跑 retail）
+python analysis/course_questions.py flat              # 課堂提問的分析，也可換成 cj（需 R 與原始檔）、hm（需 H&M 原始檔）；結果在 analysis/out/course/
 ```
 
 Online Retail II 第一次使用時需要 `data/transactions.csv`、`data/items_retail.csv`、`data/customers_retail.csv`（由 `online_retail_II.xlsx` 產生）。結果寫在 `analysis/out/<dataset>/`。
